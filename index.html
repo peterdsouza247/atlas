@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+<title>Atlas &amp; Ages — a world geography and history game for every age</title>
+<meta name="description" content="A free, playable world geography and world history game. Three difficulty tiers from age 3 to 100. Map challenges, flags, capitals, timelines and history hotspots.">
+<meta name="theme-color" content="#0d1b2a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+<style>
+/* ============================================================
+   ATLAS & AGES — design system
+   Tier scaling: every size derives from --u. Changing --u on
+   <body data-tier> rescales the whole UI for younger players.
+   ============================================================ */
+:root{
+  --u: 16px;
+  --ink:#0d1b2a; --ink-2:#1b2a3d;
+  --paper:#fbf7ef; --paper-2:#f2ebdd;
+  --sea:#173a5e; --land:#e8dcc0; --land-hi:#ffd166;
+  --accent:#e07a5f; --accent-2:#3d9970; --gold:#f2b705;
+  --ok:#2a9d8f; --no:#e63946;
+  --line:rgba(13,27,42,.14);
+  --shadow:0 .5rem 1.5rem rgba(13,27,42,.16);
+  --r: .9rem;
+  --font:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+  --font-ui:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+body[data-tier="1"]{ --u:22px; --r:1.4rem; }
+body[data-tier="2"]{ --u:17px; }
+body[data-tier="3"]{ --u:16px; }
+
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{font-size:var(--u)}
+body{
+  font-family:var(--font-ui); background:var(--ink); color:var(--ink);
+  min-height:100svh; overflow-x:hidden;
+  background-image:radial-gradient(1200px 600px at 50% -10%, #1d3557 0%, #0d1b2a 60%);
+}
+.wrap{max-width:64rem;margin:0 auto;padding:1rem 1rem 4rem;min-height:100svh;display:flex;flex-direction:column}
+h1,h2,h3{font-family:var(--font);font-weight:600;margin:0;line-height:1.15}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.hidden{display:none !important}
+
+/* ---------- top bar ---------- */
+.bar{display:flex;align-items:center;gap:.6rem;padding:.4rem 0 1rem;color:#e8e2d4}
+.brand{display:flex;align-items:center;gap:.5rem;font-family:var(--font);font-size:1.15rem;letter-spacing:.01em}
+.brand .globe{font-size:1.5rem;display:inline-block;animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bar .sp{flex:1}
+.chip{
+  display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .7rem;border-radius:999px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);
+  font-size:.8rem;color:#f0ece2;white-space:nowrap
+}
+.chip button,button.chip{cursor:pointer}
+button.chip:hover{background:rgba(255,255,255,.2)}
+button.chip[aria-pressed="false"]{opacity:.5}
+
+/* ---------- cards / panels ---------- */
+.panel{
+  background:var(--paper);border-radius:var(--r);box-shadow:var(--shadow);
+  padding:1.4rem;position:relative;overflow:hidden
+}
+.panel::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(224,122,95,.09) 0 22%, transparent 60%),
+    radial-gradient(circle at 88% 82%, rgba(61,153,112,.09) 0 22%, transparent 60%);
+}
+.panel > *{position:relative}
+
+/* ---------- home ---------- */
+.hero{text-align:center;padding:1rem 0 .4rem;color:#f4f0e6}
+.hero h1{font-size:2.4rem;color:#fff;text-shadow:0 .1rem 1rem rgba(0,0,0,.4)}
+.hero p{margin:.6rem auto 0;max-width:34rem;opacity:.85;line-height:1.5;font-size:.95rem}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.9rem;margin-top:1.4rem}
+.tier{
+  text-align:left;background:var(--paper);border-radius:var(--r);padding:1.1rem;
+  border:2px solid transparent;box-shadow:var(--shadow);transition:transform .15s, border-color .15s;
+  display:flex;flex-direction:column;gap:.35rem
+}
+.tier:hover,.tier:focus-visible{transform:translateY(-3px);border-color:var(--accent);outline:none}
+.tier .emo{font-size:2rem;line-height:1}
+.tier .nm{font-family:var(--font);font-size:1.25rem}
+.tier .ag{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.tier .ds{font-size:.85rem;opacity:.75;line-height:1.4}
+
+/* ---------- mode grid ---------- */
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.9rem;margin-top:1rem}
+.mode{
+  text-align:left;background:var(--paper);border-radius:var(--r);padding:1.1rem;
+  box-shadow:var(--shadow);border:2px solid transparent;transition:transform .15s,border-color .15s;
+  display:flex;gap:.8rem;align-items:flex-start
+}
+.mode:hover,.mode:focus-visible{transform:translateY(-3px);border-color:var(--accent-2);outline:none}
+.mode .emo{font-size:2rem;line-height:1.1}
+.mode h3{font-size:1.1rem;margin-bottom:.2rem}
+.mode p{margin:0;font-size:.85rem;opacity:.75;line-height:1.4}
+.mode .best{margin-top:.4rem;font-size:.75rem;color:var(--accent);font-weight:700}
+
+/* ---------- game ---------- */
+.hud{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.7rem}
+.progressbar{height:.45rem;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden;flex:1;min-width:6rem}
+.progressbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--accent));width:0;transition:width .35s}
+.qcard{padding:1.1rem 1.2rem}
+.qtext{font-family:var(--font);font-size:1.45rem;line-height:1.25;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.qsub{font-size:.85rem;opacity:.7;margin-top:.35rem}
+.speak{
+  flex:0 0 auto;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--ink);color:#fff;
+  display:grid;place-items:center;font-size:1rem
+}
+.speak:hover{background:var(--accent)}
+
+/* answer buttons */
+.answers{display:grid;gap:.6rem;margin-top:1rem}
+.answers.two{grid-template-columns:repeat(auto-fit,minmax(12rem,1fr))}
+.answers.flags{grid-template-columns:repeat(auto-fit,minmax(9rem,1fr))}
+.ans{
+  background:var(--paper-2);border:2px solid var(--line);border-radius:var(--r);
+  padding:.85rem 1rem;text-align:left;font-size:1.05rem;transition:.12s;display:flex;
+  align-items:center;gap:.6rem;min-height:3rem
+}
+.ans:hover:not(:disabled){border-color:var(--ink);transform:translateY(-2px)}
+.ans:disabled{cursor:default}
+.ans.right{background:#d8f3ea;border-color:var(--ok)}
+.ans.wrong{background:#fde0e2;border-color:var(--no);opacity:.95}
+.ans img{width:100%;height:auto;border-radius:.3rem;display:block;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.ans.flagbtn{flex-direction:column;align-items:stretch;padding:.6rem}
+.ans.flagbtn span{font-size:.85rem;text-align:center;margin-top:.4rem}
+
+/* feedback */
+.feedback{margin-top:.9rem;padding:.85rem 1rem;border-radius:var(--r);font-size:.95rem;line-height:1.45;display:none}
+.feedback.show{display:block;animation:pop .25s ease-out}
+.feedback.good{background:#d8f3ea;border-left:.3rem solid var(--ok)}
+.feedback.bad{background:#fde8ea;border-left:.3rem solid var(--no)}
+.feedback b{font-family:var(--font)}
+.feedback .did{display:block;margin-top:.35rem;opacity:.85;font-size:.88rem}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* map */
+.mapwrap{
+  position:relative;background:var(--sea);border-radius:var(--r);overflow:hidden;
+  box-shadow:var(--shadow);margin-top:.8rem;touch-action:none
+}
+.mapwrap svg{display:block;width:100%;height:auto;cursor:crosshair}
+.country{fill:var(--land);stroke:#b9a983;stroke-width:.3px;stroke-linejoin:round}
+.country:hover{fill:var(--land-hi)}
+.country.pick-right{fill:var(--ok)}
+.country.pick-wrong{fill:var(--no)}
+.country.reveal{fill:var(--gold);animation:blink 1s ease-in-out 3}
+@keyframes blink{50%{fill:#fff3c4}}
+.graticule{fill:none;stroke:rgba(255,255,255,.09);stroke-width:.4px}
+.contlabel{fill:rgba(255,255,255,.7);font-size:3.2px;font-family:var(--font-ui);font-weight:700;
+  letter-spacing:.4px;text-anchor:middle;pointer-events:none;text-transform:uppercase}
+.marker{fill:none;stroke:var(--gold);stroke-width:1px}
+.maptools{position:absolute;right:.5rem;bottom:.5rem;display:flex;gap:.35rem}
+.maptools button{width:2rem;height:2rem;border-radius:.5rem;background:rgba(13,27,42,.75);color:#fff;font-size:1rem;display:grid;place-items:center}
+.maptools button:hover{background:var(--accent)}
+.maploading{padding:2.5rem 1rem;text-align:center;color:#cfd8e3;font-size:.9rem}
+
+/* timeline */
+.tl{display:flex;flex-direction:column;gap:.5rem;margin-top:1rem}
+.tlcard{
+  display:flex;align-items:center;gap:.7rem;background:var(--paper-2);border:2px solid var(--line);
+  border-radius:var(--r);padding:.7rem .85rem;text-align:left;transition:.14s;font-size:.98rem
+}
+.tlcard:hover{border-color:var(--ink)}
+.tlcard.sel{border-color:var(--accent);background:#ffe9e1;transform:scale(1.01)}
+.tlcard .num{
+  flex:0 0 auto;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--ink);color:#fff;
+  display:grid;place-items:center;font-size:.85rem;font-weight:700
+}
+.tlcard .yr{margin-left:auto;font-family:var(--font);font-weight:700;font-size:.95rem;opacity:0;transition:.2s}
+.tlcard.done .yr{opacity:1}
+.tlcard.ok{background:#d8f3ea;border-color:var(--ok)}
+.tlcard.bad{background:#fde0e2;border-color:var(--no)}
+.tlhint{font-size:.85rem;opacity:.7;margin-top:.6rem}
+
+/* results */
+.result{text-align:center;padding:2rem 1.2rem}
+.result .big{font-size:3.4rem;line-height:1}
+.result h2{font-size:1.8rem;margin:.6rem 0 .2rem}
+.result .stars{font-size:2rem;letter-spacing:.2rem;margin:.4rem 0}
+.result p{opacity:.75;margin:.3rem 0 0}
+.missed{text-align:left;margin:1.2rem auto 0;max-width:30rem;font-size:.9rem}
+.missed h4{font-family:var(--font);margin:0 0 .4rem;font-size:1rem}
+.missed li{margin:.25rem 0;line-height:1.4;opacity:.85}
+
+/* buttons */
+.row{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin-top:1.2rem}
+.btn{
+  background:var(--ink);color:#fff;border-radius:999px;padding:.7rem 1.4rem;font-size:1rem;
+  font-weight:600;transition:.15s;box-shadow:0 .3rem .8rem rgba(13,27,42,.25)
+}
+.btn:hover{transform:translateY(-2px);background:var(--accent)}
+.btn.ghost{background:rgba(255,255,255,.12);color:#f0ece2;box-shadow:none;border:1px solid rgba(255,255,255,.2)}
+.btn.ghost:hover{background:rgba(255,255,255,.24)}
+.btn.big{font-size:1.15rem;padding:.85rem 1.8rem}
+
+/* footer / misc */
+footer{margin-top:auto;padding-top:1.6rem;text-align:center;color:rgba(240,236,226,.5);font-size:.75rem;line-height:1.6}
+footer a{color:rgba(240,236,226,.8)}
+.factbar{
+  margin-top:1rem;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  border-radius:var(--r);padding:.8rem 1rem;color:#eae5d9;font-size:.88rem;line-height:1.5
+}
+.factbar b{color:var(--gold);font-family:var(--font)}
+.toast{
+  position:fixed;left:50%;bottom:1.2rem;transform:translate(-50%,4rem);background:var(--ink-2);color:#fff;
+  padding:.7rem 1.2rem;border-radius:999px;font-size:.9rem;box-shadow:var(--shadow);transition:transform .3s;z-index:50
+}
+.toast.show{transform:translate(-50%,0)}
+@media (max-width:520px){
+  .hero h1{font-size:1.9rem}
+  .qtext{font-size:1.2rem}
+  .wrap{padding:.7rem .7rem 3rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body data-tier="2">
+<div class="wrap">
+
+  <div class="bar">
+    <button class="brand" id="homeBtn" title="Back to start">
+      <span class="globe">🌍</span><span>Atlas &amp; Ages</span>
+    </button>
+    <span class="sp"></span>
+    <span class="chip" id="tierChip">🧭 Adventurer</span>
+    <button class="chip" id="soundBtn" aria-pressed="true" title="Read questions aloud">🔊 Read aloud</button>
+  </div>
+
+  <!-- ============ HOME ============ -->
+  <section id="screen-home">
+    <div class="hero">
+      <h1>Atlas &amp; Ages</h1>
+      <p>The whole world, and everything that ever happened on it — as a game.
+         Pick the level that fits you. Nothing is timed, nothing is lost, and every wrong answer teaches you something.</p>
+    </div>
+    <div class="tiers" id="tierGrid"></div>
+    <div class="factbar" id="factbar"></div>
+  </section>
+
+  <!-- ============ MODES ============ -->
+  <section id="screen-modes" class="hidden">
+    <div class="hero" style="padding-bottom:0">
+      <h1 id="modesTitle">Choose a game</h1>
+      <p id="modesSub"></p>
+    </div>
+    <div class="modes" id="modeGrid"></div>
+    <div class="row"><button class="btn ghost" data-goto="home">← Change level</button></div>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section id="screen-game" class="hidden">
+    <div class="hud">
+      <span class="chip" id="qCount">1 / 10</span>
+      <div class="progressbar"><i id="progress"></i></div>
+      <span class="chip" id="scoreChip">⭐ 0</span>
+      <span class="chip" id="streakChip">🔥 0</span>
+    </div>
+    <div class="panel qcard">
+      <div class="qtext"><button class="speak" id="speakBtn" title="Read aloud">🔈</button><span id="qText"></span></div>
+      <div class="qsub" id="qSub"></div>
+      <div id="playArea"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="row" id="gameRow">
+        <button class="btn" id="nextBtn" style="display:none">Next →</button>
+      </div>
+    </div>
+    <div class="row"><button class="btn ghost" data-goto="modes">← Other games</button></div>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section id="screen-result" class="hidden">
+    <div class="panel result" id="resultCard"></div>
+  </section>
+
+  <footer>
+    Built for people who love maps and the past. Content is deliberately editable — open
+    <code>index.html</code> and look for <code>COUNTRIES</code> and <code>EVENTS</code>.<br>
+    Map data © <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain) via world-atlas ·
+    Flags via <a href="https://flagcdn.com" target="_blank" rel="noopener">flagcdn</a>.
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<script>
+/* ================================================================
+   CONTENT — edit freely. This is the heart of the game.
+   COUNTRIES: n=name  c=ISO2 (for flag image)  cap=capital
+              cont=continent  t=lowest tier that uses it (1,2,3)
+              a=[alternate names used by the map file]
+              f=one-line fact shown after answering
+              nocap=1 -> never asked as a capital question
+   EVENTS:    y=year (negative = BCE)  t=title  w=[where: country names]
+              cont=continent  tier=lowest tier  f=why it matters
+   ================================================================ */
+const COUNTRIES = [
+/* --- Tier 1: the famous shapes and flags every child meets first --- */
+{n:"United States of America",sn:"United States",c:"us",cap:"Washington, D.C.",cont:"North America",t:1,a:["United States of America","United States"],f:"Fifty states, six time zones, and a flag whose stars have been redrawn 27 times."},
+{n:"Canada",c:"ca",cap:"Ottawa",cont:"North America",t:1,f:"It has more lakes than every other country on Earth combined."},
+{n:"Mexico",c:"mx",cap:"Mexico City",cont:"North America",t:1,f:"Mexico City is sinking about 20 cm a year — it was built on a drained lake."},
+{n:"Brazil",c:"br",cap:"Brasília",cont:"South America",t:1,f:"Brasília was built from empty scrubland in just 41 months, and from above it looks like an aeroplane."},
+{n:"United Kingdom",c:"gb",cap:"London",cont:"Europe",t:1,f:"Four countries in one: England, Scotland, Wales and Northern Ireland."},
+{n:"France",c:"fr",cap:"Paris",cont:"Europe",t:1,f:"France has land on five continents — French Guiana in South America is part of the EU."},
+{n:"Spain",c:"es",cap:"Madrid",cont:"Europe",t:1,f:"Madrid sits almost exactly at the centre of Spain, and is the highest capital in mainland Europe."},
+{n:"Italy",c:"it",cap:"Rome",cont:"Europe",t:1,f:"Two whole countries sit inside it: Vatican City and San Marino."},
+{n:"Germany",c:"de",cap:"Berlin",cont:"Europe",t:1,f:"Berlin was split by a wall for 28 years; you can still walk the line it took."},
+{n:"Egypt",c:"eg",cap:"Cairo",cont:"Africa",t:1,f:"The pyramids were already 2,000 years old when Cleopatra was born."},
+{n:"Nigeria",c:"ng",cap:"Abuja",cont:"Africa",t:1,f:"One in every six Africans is Nigerian, and over 500 languages are spoken there."},
+{n:"South Africa",c:"za",cap:"Pretoria",cont:"Africa",t:1,f:"It has three capitals: Pretoria governs, Cape Town legislates, Bloemfontein judges."},
+{n:"India",c:"in",cap:"New Delhi",cont:"Asia",t:1,f:"The world's largest democracy — a single election can involve over 600 million voters."},
+{n:"China",c:"cn",cap:"Beijing",cont:"Asia",t:1,f:"The whole country runs on one time zone, though it spans five zones' worth of sky."},
+{n:"Japan",c:"jp",cap:"Tokyo",cont:"Asia",t:1,f:"Made of 14,000+ islands; the four biggest hold almost everyone."},
+{n:"Australia",c:"au",cap:"Canberra",cont:"Oceania",t:1,f:"Canberra was chosen as capital because Sydney and Melbourne could not stop arguing."},
+{n:"Russia",c:"ru",cap:"Moscow",cont:"Europe",t:1,f:"So wide that when the sun sets in Kaliningrad it is already tomorrow in Kamchatka."},
+
+/* --- Tier 2: the world an 8-year-old can grow into --- */
+{n:"Argentina",c:"ar",cap:"Buenos Aires",cont:"South America",t:2,f:"Home to Aconcagua, the highest mountain outside Asia."},
+{n:"Chile",c:"cl",cap:"Santiago",cont:"South America",t:2,f:"4,300 km long and never more than 350 km wide — a country shaped like a ribbon."},
+{n:"Peru",c:"pe",cap:"Lima",cont:"South America",t:2,f:"Machu Picchu was never found by the Spanish, which is why it still stands."},
+{n:"Colombia",c:"co",cap:"Bogotá",cont:"South America",t:2,f:"The only South American country touching both the Pacific and the Caribbean."},
+{n:"Cuba",c:"cu",cap:"Havana",cont:"North America",t:2,f:"The largest island in the Caribbean, closer to Florida than Florida is to Georgia's far corner."},
+{n:"Greece",c:"gr",cap:"Athens",cont:"Europe",t:2,f:"Around 6,000 islands, of which roughly 227 are inhabited."},
+{n:"Portugal",c:"pt",cap:"Lisbon",cont:"Europe",t:2,f:"Its borders have barely moved since 1297 — among the oldest in Europe."},
+{n:"Netherlands",c:"nl",cap:"Amsterdam",cont:"Europe",t:2,f:"A quarter of it lies below sea level; the government actually sits in The Hague."},
+{n:"Belgium",c:"be",cap:"Brussels",cont:"Europe",t:2,f:"Brussels hosts both the EU and NATO, making it a kind of capital of Europe."},
+{n:"Switzerland",c:"ch",cap:"Bern",cont:"Europe",t:2,f:"Four official languages, and it has not fought a foreign war since 1815."},
+{n:"Austria",c:"at",cap:"Vienna",cont:"Europe",t:2,f:"Vienna's drinking water arrives by gravity from Alpine springs 100 km away."},
+{n:"Sweden",c:"se",cap:"Stockholm",cont:"Europe",t:2,f:"Built across 14 islands — Stockholm is stitched together by 57 bridges."},
+{n:"Norway",c:"no",cap:"Oslo",cont:"Europe",t:2,f:"Its coastline, counting fjords, is long enough to wrap the equator twice."},
+{n:"Denmark",c:"dk",cap:"Copenhagen",cont:"Europe",t:2,f:"The Dannebrog is the oldest national flag still in use, flown since the 1300s."},
+{n:"Finland",c:"fi",cap:"Helsinki",cont:"Europe",t:2,f:"188,000 lakes — more lakes per person than any country on Earth."},
+{n:"Iceland",c:"is",cap:"Reykjavík",cont:"Europe",t:2,f:"Its parliament, the Althing, began in 930 CE — the oldest still running."},
+{n:"Ireland",c:"ie",cap:"Dublin",cont:"Europe",t:2,f:"There are no wild snakes — the sea arrived before they could."},
+{n:"Poland",c:"pl",cap:"Warsaw",cont:"Europe",t:2,f:"Warsaw's old town is a careful post-war rebuild, copied from 18th-century paintings."},
+{n:"Ukraine",c:"ua",cap:"Kyiv",cont:"Europe",t:2,f:"The largest country entirely within Europe, and its blue-and-yellow flag means sky over wheat."},
+{n:"Czechia",c:"cz",cap:"Prague",cont:"Europe",t:2,a:["Czechia","Czech Rep.","Czech Republic"],f:"Prague Castle is the largest ancient castle complex in the world."},
+{n:"Hungary",c:"hu",cap:"Budapest",cont:"Europe",t:2,f:"Buda and Pest were two cities until 1873; the Danube still divides them."},
+{n:"Romania",c:"ro",cap:"Bucharest",cont:"Europe",t:2,f:"The Danube Delta here is Europe's largest surviving wetland."},
+{n:"Turkey",c:"tr",cap:"Ankara",cont:"Asia",t:2,a:["Turkey","Türkiye"],f:"Istanbul is the only city standing on two continents — but Ankara is the capital."},
+{n:"Israel",c:"il",cap:"Jerusalem",cont:"Asia",t:2,nocap:1,f:"The Dead Sea shore here is the lowest dry land on Earth, 430 m below sea level."},
+{n:"Saudi Arabia",c:"sa",cap:"Riyadh",cont:"Asia",t:2,f:"There is not a single permanent river in the entire country."},
+{n:"Iran",c:"ir",cap:"Tehran",cont:"Asia",t:2,f:"Persian is written in Arabic script but is not an Arabic language at all."},
+{n:"Iraq",c:"iq",cap:"Baghdad",cont:"Asia",t:2,f:"The land between the Tigris and Euphrates is where cities and writing were invented."},
+{n:"Pakistan",c:"pk",cap:"Islamabad",cont:"Asia",t:2,f:"K2, the hardest of the great peaks to climb, sits on its northern border."},
+{n:"Bangladesh",c:"bd",cap:"Dhaka",cont:"Asia",t:2,f:"Built on the world's largest river delta, fed by the Ganges and Brahmaputra."},
+{n:"Thailand",c:"th",cap:"Bangkok",cont:"Asia",t:2,f:"The only Southeast Asian country never colonised by a European power."},
+{n:"Vietnam",c:"vn",cap:"Hanoi",cont:"Asia",t:2,f:"Its coastline runs 3,260 km, shaped like a bamboo pole carrying two rice baskets."},
+{n:"Indonesia",c:"id",cap:"Jakarta",cont:"Asia",t:2,f:"Over 17,000 islands, and a new capital, Nusantara, is being built on Borneo."},
+{n:"Philippines",c:"ph",cap:"Manila",cont:"Asia",t:2,f:"7,641 islands, and the world's deepest ocean trench lies just offshore."},
+{n:"South Korea",c:"kr",cap:"Seoul",cont:"Asia",t:2,f:"Hangul, its alphabet, was designed on purpose in 1443 to be learnable in a morning."},
+{n:"North Korea",c:"kp",cap:"Pyongyang",cont:"Asia",t:2,f:"Separated from South Korea by a 4 km-wide strip that has become an accidental nature reserve."},
+{n:"Malaysia",c:"my",cap:"Kuala Lumpur",cont:"Asia",t:2,f:"Split in two by the South China Sea, with rainforest 130 million years old."},
+{n:"Singapore",c:"sg",cap:"Singapore",cont:"Asia",t:2,f:"A country, a city and an island all at once — and it has grown 25% by reclaiming land."},
+{n:"New Zealand",c:"nz",cap:"Wellington",cont:"Oceania",t:2,f:"Wellington is the southernmost capital city in the world."},
+{n:"Kenya",c:"ke",cap:"Nairobi",cont:"Africa",t:2,f:"The equator runs straight through it, and Nairobi has a national park inside the city."},
+{n:"Ethiopia",c:"et",cap:"Addis Ababa",cont:"Africa",t:2,f:"It keeps its own 13-month calendar and was never colonised."},
+{n:"Morocco",c:"ma",cap:"Rabat",cont:"Africa",t:2,f:"You can see Spain from its northern coast — 14 km across the Strait of Gibraltar."},
+{n:"Algeria",c:"dz",cap:"Algiers",cont:"Africa",t:2,f:"Africa's largest country, and four-fifths of it is Sahara."},
+{n:"Ghana",c:"gh",cap:"Accra",cont:"Africa",t:2,f:"In 1957 it became the first sub-Saharan colony to win independence."},
+{n:"Tanzania",c:"tz",cap:"Dodoma",cont:"Africa",t:2,f:"Kilimanjaro, Serengeti and Zanzibar are all here; the capital moved to Dodoma in 1974."},
+{n:"Dem. Rep. Congo",sn:"Democratic Republic of the Congo",c:"cd",cap:"Kinshasa",cont:"Africa",t:2,a:["Dem. Rep. Congo","Democratic Republic of the Congo"],f:"The Congo rainforest is the second largest on Earth after the Amazon."},
+
+/* --- Tier 3: for the serious map-lover --- */
+{n:"Kazakhstan",c:"kz",cap:"Astana",cont:"Asia",t:3,f:"The largest landlocked country in the world, bigger than Western Europe."},
+{n:"Uzbekistan",c:"uz",cap:"Tashkent",cont:"Asia",t:3,f:"One of only two doubly landlocked countries — you must cross two borders to reach a sea."},
+{n:"Mongolia",c:"mn",cap:"Ulaanbaatar",cont:"Asia",t:3,f:"The least densely populated sovereign country, and the coldest capital on Earth."},
+{n:"Nepal",c:"np",cap:"Kathmandu",cont:"Asia",t:3,f:"The only country with a non-rectangular flag."},
+{n:"Sri Lanka",c:"lk",cap:"Sri Jayawardenepura Kotte",cont:"Asia",t:3,f:"The official capital is Sri Jayawardenepura Kotte; Colombo is the big city."},
+{n:"Myanmar",c:"mm",cap:"Naypyidaw",cont:"Asia",t:3,f:"Naypyidaw was built in secret and unveiled in 2005 — it has 20-lane empty highways."},
+{n:"Cambodia",c:"kh",cap:"Phnom Penh",cont:"Asia",t:3,f:"Angkor Wat, the largest religious monument ever built, is on its flag."},
+{n:"Laos",c:"la",cap:"Vientiane",cont:"Asia",t:3,a:["Laos","Lao PDR"],f:"The only landlocked country in Southeast Asia."},
+{n:"Azerbaijan",c:"az",cap:"Baku",cont:"Asia",t:3,f:"Baku sits 28 m below sea level — the lowest-lying capital city."},
+{n:"Georgia",c:"ge",cap:"Tbilisi",cont:"Asia",t:3,f:"Wine has been made here for 8,000 years, the oldest tradition known."},
+{n:"Armenia",c:"am",cap:"Yerevan",cont:"Asia",t:3,f:"In 301 CE it became the first state to adopt Christianity officially."},
+{n:"Jordan",c:"jo",cap:"Amman",cont:"Asia",t:3,f:"Petra was carved into rose-coloured cliffs by the Nabataeans over 2,000 years ago."},
+{n:"Lebanon",c:"lb",cap:"Beirut",cont:"Asia",t:3,f:"Byblos here may be the oldest continuously inhabited city in the world."},
+{n:"Oman",c:"om",cap:"Muscat",cont:"Asia",t:3,f:"Once ran an empire reaching Zanzibar; Swahili is still spoken in parts of Muscat."},
+{n:"United Arab Emirates",c:"ae",cap:"Abu Dhabi",cont:"Asia",t:3,f:"Seven emirates in a federation — and Dubai is not the capital."},
+{n:"Qatar",c:"qa",cap:"Doha",cont:"Asia",t:3,f:"A peninsula smaller than Yorkshire, sitting on the third-largest gas reserve on Earth."},
+{n:"Yemen",c:"ye",cap:"Sanaa",cont:"Asia",t:3,f:"Shibam has 500-year-old mud skyscrapers — the 'Manhattan of the desert'."},
+{n:"Tunisia",c:"tn",cap:"Tunis",cont:"Africa",t:3,f:"Ancient Carthage, Rome's great rival, stood on the edge of modern Tunis."},
+{n:"Libya",c:"ly",cap:"Tripoli",cont:"Africa",t:3,f:"Ninety percent desert, yet it pumps fossil water from beneath the Sahara to its cities."},
+{n:"Sudan",c:"sd",cap:"Khartoum",cont:"Africa",t:3,f:"It has more pyramids than Egypt — around 200 of them, built by the kingdom of Kush."},
+{n:"Senegal",c:"sn",cap:"Dakar",cont:"Africa",t:3,f:"Dakar is the westernmost point of mainland Africa."},
+{n:"Mali",c:"ml",cap:"Bamako",cont:"Africa",t:3,f:"Timbuktu's libraries held hundreds of thousands of manuscripts."},
+{n:"Niger",c:"ne",cap:"Niamey",cont:"Africa",t:3,f:"The Sahara covers 80% of it, yet the Niger River threads through the southwest."},
+{n:"Chad",c:"td",cap:"N'Djamena",cont:"Africa",t:3,f:"Lake Chad has shrunk by more than 90% since the 1960s."},
+{n:"Cameroon",c:"cm",cap:"Yaoundé",cont:"Africa",t:3,f:"Called 'Africa in miniature' — it has desert, rainforest, mountains and coast."},
+{n:"Angola",c:"ao",cap:"Luanda",cont:"Africa",t:3,f:"Portuguese is the official language, spoken by more people here than in Portugal."},
+{n:"Zambia",c:"zm",cap:"Lusaka",cont:"Africa",t:3,f:"Victoria Falls, which locals call 'the smoke that thunders', is on its border."},
+{n:"Zimbabwe",c:"zw",cap:"Harare",cont:"Africa",t:3,f:"Named after Great Zimbabwe, a stone city built without mortar in the 11th century."},
+{n:"Mozambique",c:"mz",cap:"Maputo",cont:"Africa",t:3,f:"The only national flag with a modern rifle on it."},
+{n:"Madagascar",c:"mg",cap:"Antananarivo",cont:"Africa",t:3,f:"Around 90% of its wildlife exists nowhere else on Earth."},
+{n:"Namibia",c:"na",cap:"Windhoek",cont:"Africa",t:3,f:"The Namib is the oldest desert in the world, at least 55 million years old."},
+{n:"Botswana",c:"bw",cap:"Gaborone",cont:"Africa",t:3,f:"The Okavango River never reaches the sea — it empties into a delta in the Kalahari."},
+{n:"Uruguay",c:"uy",cap:"Montevideo",cont:"South America",t:3,f:"It won the very first football World Cup, at home, in 1930."},
+{n:"Paraguay",c:"py",cap:"Asunción",cont:"South America",t:3,f:"Guaraní is an official language and most of the country speaks it."},
+{n:"Bolivia",c:"bo",cap:"Sucre",cont:"South America",t:3,f:"Sucre is the constitutional capital; La Paz is the seat of government and the highest in the world."},
+{n:"Ecuador",c:"ec",cap:"Quito",cont:"South America",t:3,f:"Because Earth bulges at the equator, Mount Chimborazo's peak is the point farthest from Earth's centre."},
+{n:"Venezuela",c:"ve",cap:"Caracas",cont:"South America",t:3,f:"Angel Falls drops 979 m — so far that much of the water becomes mist before landing."},
+{n:"Guatemala",c:"gt",cap:"Guatemala City",cont:"North America",t:3,f:"Tikal's Maya temples rise straight out of the rainforest canopy."},
+{n:"Costa Rica",c:"cr",cap:"San José",cont:"North America",t:3,f:"It abolished its army in 1949 and spent the money on schools."},
+{n:"Panama",c:"pa",cap:"Panama City",cont:"North America",t:3,f:"Because of how the isthmus bends, you sail east through the canal to reach the Pacific."},
+{n:"Jamaica",c:"jm",cap:"Kingston",cont:"North America",t:3,f:"Its Blue Mountains catch so much rain that the peaks are almost always in cloud."},
+{n:"Haiti",c:"ht",cap:"Port-au-Prince",cont:"North America",t:3,f:"It shares one island with the Dominican Republic, and was the first Black republic in the world."},
+{n:"Syria",c:"sy",cap:"Damascus",cont:"Asia",t:3,f:"Damascus is one of the oldest continuously inhabited cities anywhere."},
+{n:"Croatia",c:"hr",cap:"Zagreb",cont:"Europe",t:3,f:"More than a thousand islands line its Adriatic coast."},
+{n:"Serbia",c:"rs",cap:"Belgrade",cont:"Europe",t:3,f:"Belgrade has been destroyed and rebuilt more than 40 times."},
+{n:"Bulgaria",c:"bg",cap:"Sofia",cont:"Europe",t:3,f:"The Cyrillic alphabet was developed here in the 9th century."},
+{n:"Slovakia",c:"sk",cap:"Bratislava",cont:"Europe",t:3,f:"Bratislava is the only capital bordering two other countries."},
+{n:"Slovenia",c:"si",cap:"Ljubljana",cont:"Europe",t:3,f:"Over half the country is forest, one of the greenest in Europe."},
+{n:"Lithuania",c:"lt",cap:"Vilnius",cont:"Europe",t:3,f:"In 1989 two million people joined hands across the Baltic states in a 675 km human chain."},
+{n:"Latvia",c:"lv",cap:"Riga",cont:"Europe",t:3,f:"Riga has the finest collection of Art Nouveau buildings anywhere."},
+{n:"Estonia",c:"ee",cap:"Tallinn",cont:"Europe",t:3,f:"You can become a digital resident of Estonia without ever visiting."},
+{n:"Belarus",c:"by",cap:"Minsk",cont:"Europe",t:3,f:"Białowieża Forest here is the last great primeval forest of lowland Europe."},
+{n:"Papua New Guinea",c:"pg",cap:"Port Moresby",cont:"Oceania",t:3,f:"More than 800 languages are spoken here — a tenth of all languages on Earth."},
+{n:"Fiji",c:"fj",cap:"Suva",cont:"Oceania",t:3,f:"About 330 islands, and roughly a third of them have nobody living on them."}
+];
+
+const EVENTS = [
+/* tier 1 — big, picture-book moments, chosen so the order is intuitive */
+{y:-2560,t:"The Great Pyramid is built at Giza",w:["Egypt"],cont:"Africa",tier:1,f:"It stayed the tallest building humans had ever made for about 3,800 years."},
+{y:-221,t:"China is united and the Great Wall begun",w:["China"],cont:"Asia",tier:1,f:"Qin Shi Huang also had an army of 8,000 clay soldiers buried with him."},
+{y:80,t:"The Colosseum opens in Rome",w:["Italy"],cont:"Europe",tier:1,f:"It could be emptied of 50,000 people in about fifteen minutes."},
+{y:1492,t:"Columbus crosses the Atlantic",w:["Spain"],cont:"Europe",tier:1,f:"He sailed from Spain and died still insisting he had reached Asia."},
+{y:1804,t:"The first steam locomotive runs on rails",w:["United Kingdom"],cont:"Europe",tier:1,f:"Richard Trevithick's engine hauled iron in Wales, and shrank the world."},
+{y:1903,t:"The first powered aeroplane flight",w:["United States of America"],cont:"North America",tier:1,f:"The first flight lasted 12 seconds — shorter than the wingspan of a modern jet."},
+{y:1969,t:"Humans walk on the Moon",w:["United States of America"],cont:"North America",tier:1,f:"The footprints are still there; there is no wind to blow them away."},
+
+/* tier 2 — the spine of world history */
+{y:-3200,t:"Writing is invented in Mesopotamia",w:["Iraq"],cont:"Asia",tier:2,f:"The first writing was not poetry — it was receipts for barley and beer."},
+{y:-1754,t:"Hammurabi's law code is carved in stone",w:["Iraq"],cont:"Asia",tier:2,f:"282 laws set out in public so that, in theory, nobody could plead ignorance."},
+{y:-776,t:"The first Olympic Games",w:["Greece"],cont:"Europe",tier:2,f:"Wars were paused so athletes could travel safely to Olympia."},
+{y:-563,t:"The Buddha is born",w:["Nepal"],cont:"Asia",tier:2,f:"Born at Lumbini, in what is now Nepal, to a life he later walked away from."},
+{y:-509,t:"Rome becomes a republic",w:["Italy"],cont:"Europe",tier:2,f:"Its idea of elected consuls and a senate still shapes governments today."},
+{y:-336,t:"Alexander the Great begins his conquests",w:["Greece"],cont:"Europe",tier:2,f:"By 30 he ruled from Greece to the Indus, and named 20 cities after himself."},
+{y:-250,t:"Ashoka spreads Buddhism across India",w:["India"],cont:"Asia",tier:2,f:"After a war he regretted, he carved messages of tolerance onto pillars still standing."},
+{y:476,t:"The Western Roman Empire falls",w:["Italy"],cont:"Europe",tier:2,f:"The eastern half carried on from Constantinople for another thousand years."},
+{y:622,t:"The Hijra: Muhammad travels to Medina",w:["Saudi Arabia"],cont:"Asia",tier:2,f:"Year one of the Islamic calendar starts from this journey."},
+{y:800,t:"Charlemagne is crowned emperor",w:["France","Germany"],cont:"Europe",tier:2,f:"His empire is the ancestor of both France and Germany, which is why both claim him."},
+{y:1206,t:"Genghis Khan unites the Mongols",w:["Mongolia"],cont:"Asia",tier:2,f:"Within 80 years the Mongol Empire was the largest contiguous land empire ever."},
+{y:1215,t:"Magna Carta is sealed",w:["United Kingdom"],cont:"Europe",tier:2,f:"A deal between a king and angry barons that slowly became an idea about limiting power."},
+{y:1324,t:"Mansa Musa's pilgrimage to Mecca",w:["Mali"],cont:"Africa",tier:2,f:"He gave away so much gold in Cairo that he accidentally crashed its economy for a decade."},
+{y:1347,t:"The Black Death reaches Europe",w:["Italy"],cont:"Europe",tier:2,f:"It killed perhaps a third of Europe, and permanently changed the value of ordinary labour."},
+{y:1405,t:"Zheng He's treasure fleets set sail",w:["China"],cont:"Asia",tier:2,f:"His ships dwarfed Columbus's — and reached East Africa 80 years earlier."},
+{y:1440,t:"Gutenberg's printing press",w:["Germany"],cont:"Europe",tier:2,f:"Suddenly a book could be copied faster than it could be argued with."},
+{y:1453,t:"Constantinople falls to the Ottomans",w:["Turkey"],cont:"Asia",tier:2,f:"The last piece of the Roman Empire ended after 1,480 years."},
+{y:1492,t:"Granada falls and Spain is unified",w:["Spain"],cont:"Europe",tier:2,f:"The end of nearly 800 years of Muslim rule in Iberia — in the same year Columbus sailed."},
+{y:1521,t:"The Aztec capital Tenochtitlan falls",w:["Mexico"],cont:"North America",tier:2,f:"A city larger than any in Spain, built on a lake, taken with the help of its own rivals."},
+{y:1532,t:"The Inca Empire is conquered",w:["Peru"],cont:"South America",tier:2,f:"A road network 40,000 km long collapsed within a few years."},
+{y:1543,t:"Copernicus puts the Sun at the centre",w:["Poland"],cont:"Europe",tier:2,f:"Published as he lay dying — a safe moment to move the Earth."},
+{y:1632,t:"The Taj Mahal is begun",w:["India"],cont:"Asia",tier:2,f:"Shah Jahan built it as a tomb for Mumtaz Mahal; it took 22 years."},
+{y:1776,t:"The US Declaration of Independence",w:["United States of America"],cont:"North America",tier:2,f:"Thirteen colonies argued their way out of an empire on a single sheet of paper."},
+{y:1789,t:"The French Revolution begins",w:["France"],cont:"Europe",tier:2,f:"The storming of the Bastille freed just seven prisoners, but ended a thousand-year order."},
+{y:1804,t:"Haiti wins independence",w:["Haiti"],cont:"North America",tier:2,f:"The only large-scale slave revolt in history to found a nation."},
+{y:1859,t:"Darwin publishes On the Origin of Species",w:["United Kingdom"],cont:"Europe",tier:2,f:"He sat on the idea for twenty years, knowing exactly how loud the argument would be."},
+{y:1868,t:"Japan's Meiji Restoration",w:["Japan"],cont:"Asia",tier:2,f:"In one generation Japan went from swords to steamships and railways."},
+{y:1869,t:"The Suez Canal opens",w:["Egypt"],cont:"Africa",tier:2,f:"It cut the London–Mumbai sea route by around 7,000 km."},
+{y:1885,t:"Europe carves up Africa at Berlin",w:["Germany"],cont:"Europe",tier:2,f:"Borders were drawn with rulers by men who had never been there — many are still there."},
+{y:1896,t:"Ethiopia defeats Italy at Adwa",w:["Ethiopia"],cont:"Africa",tier:2,f:"An African army beat a European one decisively, and Ethiopia stayed free."},
+{y:1914,t:"The First World War begins",w:["Serbia"],cont:"Europe",tier:2,f:"A wrong turn by a driver in Sarajevo put an archduke in front of an assassin."},
+{y:1917,t:"The Russian Revolution",w:["Russia"],cont:"Europe",tier:2,f:"Three centuries of Romanov rule ended in under a year."},
+{y:1939,t:"The Second World War begins",w:["Poland"],cont:"Europe",tier:2,f:"By its end it had touched every inhabited continent."},
+{y:1947,t:"India and Pakistan gain independence",w:["India","Pakistan"],cont:"Asia",tier:2,f:"The largest migration in human history followed within months."},
+{y:1948,t:"Apartheid becomes law in South Africa",w:["South Africa"],cont:"Africa",tier:2,f:"A system of racial law that took 46 years and a global movement to dismantle."},
+{y:1957,t:"Ghana becomes independent",w:["Ghana"],cont:"Africa",tier:2,f:"The first of the sub-Saharan colonies to go free — seventeen more followed in 1960 alone."},
+{y:1989,t:"The Berlin Wall falls",w:["Germany"],cont:"Europe",tier:2,f:"It opened partly because of a spokesman misreading a note at a press conference."},
+{y:1994,t:"Nelson Mandela is elected president",w:["South Africa"],cont:"Africa",tier:2,f:"He had spent 27 years in prison before voting for the first time in his own country."},
+
+/* tier 3 — for the reader who wants the harder edges */
+{y:-2600,t:"The Indus Valley cities are planned",w:["Pakistan"],cont:"Asia",tier:3,f:"Mohenjo-daro had grid streets and covered drains 4,500 years ago — and we still cannot read its script."},
+{y:-1274,t:"The Battle of Kadesh",w:["Syria","Egypt"],cont:"Asia",tier:3,f:"It produced the earliest known peace treaty, copies of which survive in two languages."},
+{y:-539,t:"Cyrus the Great takes Babylon",w:["Iran"],cont:"Asia",tier:3,f:"The Cyrus Cylinder describing his rule is sometimes called an early charter of rights."},
+{y:-130,t:"The Silk Road opens under the Han",w:["Uzbekistan","China"],cont:"Asia",tier:3,f:"Silk reached Rome without the two empires ever quite meeting."},
+{y:330,t:"Constantinople is founded as a new capital",w:["Turkey"],cont:"Asia",tier:3,f:"Constantine moved the empire's centre east, and it outlived Rome by a millennium."},
+{y:632,t:"The Rashidun conquests begin",w:["Saudi Arabia"],cont:"Asia",tier:3,f:"Within a century the caliphate stretched from Spain to the Indus."},
+{y:762,t:"Baghdad is founded and the House of Wisdom rises",w:["Iraq"],cont:"Asia",tier:3,f:"Greek, Persian and Indian learning was translated, argued with, and pushed further."},
+{y:1113,t:"Angkor Wat is built",w:["Cambodia"],cont:"Asia",tier:3,f:"The largest religious monument on Earth, and a Hindu temple that later became Buddhist."},
+{y:1271,t:"Marco Polo sets out for China",w:["Italy"],cont:"Europe",tier:3,f:"He was gone 24 years, and Europeans spent centuries deciding whether to believe him."},
+{y:1487,t:"Bartolomeu Dias rounds the Cape",w:["South Africa"],cont:"Africa",tier:3,f:"It proved you could sail from Europe to Asia — and rewired global trade."},
+{y:1602,t:"The Dutch East India Company is founded",w:["Netherlands"],cont:"Europe",tier:3,f:"The first company to issue tradable shares to the public — and it had its own armies."},
+{y:1648,t:"The Peace of Westphalia",w:["Germany"],cont:"Europe",tier:3,f:"The moment the modern idea of the sovereign state took shape."},
+{y:1683,t:"The Ottoman siege of Vienna fails",w:["Austria"],cont:"Europe",tier:3,f:"The high-water mark of Ottoman expansion into central Europe."},
+{y:1791,t:"The Haitian Revolution begins",w:["Haiti"],cont:"North America",tier:3,f:"The richest colony in the Americas was freed by the people it had enslaved."},
+{y:1810,t:"Latin America's wars of independence begin",w:["Venezuela","Argentina"],cont:"South America",tier:3,f:"Within 20 years Spain had lost almost all of the Americas."},
+{y:1839,t:"The First Opium War",w:["China"],cont:"Asia",tier:3,f:"It began China's 'century of humiliation' and handed Hong Kong to Britain."},
+{y:1884,t:"The Berlin Conference opens",w:["Germany"],cont:"Europe",tier:3,f:"Fourteen states agreed rules for dividing a continent none of them lived on."},
+{y:1911,t:"China's last dynasty ends",w:["China"],cont:"Asia",tier:3,f:"Two thousand years of imperial rule ended with a six-year-old emperor abdicating."},
+{y:1929,t:"The Wall Street Crash",w:["United States of America"],cont:"North America",tier:3,f:"The slump that followed reached farms and factories on every continent."},
+{y:1945,t:"The United Nations is founded",w:["United States of America"],cont:"North America",tier:3,f:"51 countries signed in San Francisco; there are 193 members today."},
+{y:1948,t:"Gandhi is assassinated",w:["India"],cont:"Asia",tier:3,f:"Five months after the independence he had spent thirty years arguing for without weapons."},
+{y:1955,t:"The Bandung Conference",w:["Indonesia"],cont:"Asia",tier:3,f:"Twenty-nine newly free Asian and African states decided to be nobody's bloc."},
+{y:1960,t:"The Year of Africa",w:["Nigeria"],cont:"Africa",tier:3,f:"Seventeen African countries became independent in a single year."},
+{y:1963,t:"The Organisation of African Unity is founded",w:["Ethiopia"],cont:"Africa",tier:3,f:"Founded in Addis Ababa; it became the African Union in 2002."},
+{y:1975,t:"Portugal's empire ends",w:["Angola"],cont:"Africa",tier:3,f:"Angola and Mozambique became independent after a revolution back in Lisbon."},
+{y:1991,t:"The Soviet Union dissolves",w:["Russia"],cont:"Europe",tier:3,f:"Fifteen countries appeared on the map where one had been."}
+];
+
+/* Kid-friendly continent facts shown on the home screen */
+const HOOKS = [
+ "There is a country with a flag that is not a rectangle. It is Nepal.",
+ "Africa is so big that the USA, China, India and most of Europe fit inside it.",
+ "The oldest parliament still meeting began in Iceland in the year 930.",
+ "Cleopatra lived closer in time to the Moon landing than to the building of the pyramids.",
+ "Russia touches so many countries — fourteen — that it borders both Norway and North Korea.",
+ "Oxford University was already teaching when the Aztec Empire was founded.",
+ "The Pacific Ocean is wider than the Moon.",
+ "There are more pyramids in Sudan than in Egypt.",
+ "A single Mongol empire once let you ride from Hungary to Korea under one ruler.",
+ "The shortest war in history lasted 38 minutes, between Britain and Zanzibar in 1896."
+];
+
+const TIERS = {
+ 1:{key:1,name:"Explorer",emo:"🐘",ages:"Ages 3–6",
+    desc:"Big shapes, bright flags, everything read out loud. Continents instead of countries, three cards instead of six.",
+    qs:6, choices:3, mapLevel:"continent"},
+ 2:{key:2,name:"Adventurer",emo:"🧭",ages:"Ages 7–13",
+    desc:"Real countries, capitals and the great turning points of history. Hints when you need them.",
+    qs:10, choices:4, mapLevel:"country"},
+ 3:{key:3,name:"Scholar",emo:"📜",ages:"Ages 14 and up",
+    desc:"The full atlas, the awkward capitals, and history from Mohenjo-daro to 1991. No hints.",
+    qs:12, choices:4, mapLevel:"country"}
+};
+
+const MODES = [
+ {id:"map",   emo:"🗺️", name:"Map Master",       desc:"Find it on the world map. Click the country — or, for Explorers, the continent."},
+ {id:"flags", emo:"🚩", name:"Flags & Capitals", desc:"Flags, capitals and continents. Quick rounds, real facts after every answer."},
+ {id:"time",  emo:"⏳", name:"Timeline",          desc:"Put history in order. Tap two cards to swap them until the story reads right."},
+ {id:"where", emo:"🏛️", name:"History Hotspots", desc:"Something happened. Click the map where it happened. Geography and history, together."}
+];
+
+const CONTINENTS = ["Africa","Asia","Europe","North America","South America","Oceania"];
+</script>
+<script>
+/* ================================================================
+   ATLAS & AGES — game engine
+   ================================================================ */
+(function(){
+"use strict";
+
+/* ---------- tiny helpers ---------- */
+const $ = s => document.querySelector(s);
+const el = (t,c,h) => { const n=document.createElement(t); if(c)n.className=c; if(h!=null)n.innerHTML=h; return n; };
+const rnd = n => Math.floor(Math.random()*n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { const b=a.slice(); for(let i=b.length-1;i>0;i--){const j=rnd(i+1);[b[i],b[j]]=[b[j],b[i]];} return b; };
+const sample = (a,n) => shuffle(a).slice(0,n);
+const norm = s => (s||"").toLowerCase().replace(/[^a-z]/g,"");
+const disp = c => c.sn || c.n;
+const flagURL = c => "https://flagcdn.com/w320/"+c.c+".png";
+const yearLabel = y => y<0 ? Math.abs(y)+" BCE" : (y<1000 ? y+" CE" : String(y));
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+
+/* ---------- storage (never throws) ---------- */
+const memory = {};
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem("aa_"+k); return v==null?d:JSON.parse(v);}catch(e){ return k in memory?memory[k]:d; } },
+  set(k,v){ try{ localStorage.setItem("aa_"+k, JSON.stringify(v)); }catch(e){ memory[k]=v; } }
+};
+
+/* ---------- speech ---------- */
+const speech = {
+  on:false, ok: typeof speechSynthesis!=="undefined",
+  say(text){
+    if(!this.on || !this.ok || !text) return;
+    try{
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(String(text).replace(/[—–]/g," "));
+      u.rate = state.tier===1 ? .85 : .98; u.pitch = 1.05; u.lang = "en-GB";
+      speechSynthesis.speak(u);
+    }catch(e){}
+  },
+  stop(){ try{ speechSynthesis.cancel(); }catch(e){} }
+};
+
+/* ---------- global state ---------- */
+const state = { tier:2, mode:null, queue:[], i:0, score:0, possible:0, streak:0, best:0, missed:[], locked:false, tries:0 };
+
+/* ---------- screens ---------- */
+const SCREENS = ["home","modes","game","result"];
+function show(name){
+  SCREENS.forEach(s => $("#screen-"+s).classList.toggle("hidden", s!==name));
+  window.scrollTo({top:0,behavior:"instant"});
+}
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove("show"), 2600);
+}
+
+/* ================================================================
+   THE MAP
+   ================================================================ */
+const WorldMap = {
+  W:900, H:450, features:[], lookup:new Map(), loaded:false, failed:false, _promise:null,
+  projection:null, path:null, svg:null, g:null, zoom:null,
+
+  load(){
+    if(this._promise) return this._promise;
+    this._promise = (async () => {
+      if(typeof d3==="undefined" || typeof topojson==="undefined") throw new Error("libs");
+      const topo = await d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json");
+      const fc = topojson.feature(topo, topo.objects.countries);
+      this.features = fc.features.filter(f => f.properties && f.properties.name && f.properties.name!=="Antarctica");
+      this.features.forEach(f => this.lookup.set(norm(f.properties.name), f));
+      this.projection = d3.geoNaturalEarth1().fitExtent([[2,2],[this.W-2,this.H-2]], {type:"Sphere"});
+      this.path = d3.geoPath(this.projection);
+      this.loaded = true;
+      const missing = COUNTRIES.filter(c => !this.featureFor(c)).map(c => c.n);
+      if(missing.length) console.info("[Atlas & Ages] Not on the 110m map, so skipped in map games:", missing.join(", "));
+      return true;
+    })().catch(err => { this.failed = true; console.warn("Map data unavailable:", err); return false; });
+    return this._promise;
+  },
+
+  /* does this country from our dataset exist on the map? */
+  featureFor(country){
+    const names = [country.n].concat(country.a||[]);
+    for(const nm of names){ const f = this.lookup.get(norm(nm)); if(f) return f; }
+    return null;
+  },
+
+  render(container, opts){
+    opts = opts||{};
+    container.innerHTML = "";
+    const wrap = el("div","mapwrap");
+    const svg = d3.select(wrap).append("svg")
+      .attr("viewBox", "0 0 "+this.W+" "+this.H)
+      .attr("role","img").attr("aria-label","World map. Click a country.");
+    const g = svg.append("g");
+    g.append("path").attr("class","graticule").attr("d", this.path(d3.geoGraticule10()));
+    g.selectAll("path.country").data(this.features).join("path")
+      .attr("class","country").attr("d", this.path)
+      .attr("vector-effect","non-scaling-stroke")
+      .attr("data-name", d => d.properties.name)
+      .append("title").text(d => opts.names===false ? "" : d.properties.name);
+    this.markers = g.append("g");
+
+    if(opts.labels){
+      const lab = g.append("g");
+      CONT_CENTRES.forEach(c => {
+        const p = this.projection(c.ll); if(!p) return;
+        lab.append("text").attr("class","contlabel").attr("x",p[0]).attr("y",p[1]).text(c.name);
+      });
+    }
+
+    const self = this;
+    this.zoom = d3.zoom().scaleExtent([1,9]).on("zoom", ev => g.attr("transform", ev.transform));
+    svg.call(this.zoom).on("dblclick.zoom", null);
+
+    // a pan should never count as an answer
+    let down = null, dragged = false;
+    svg.on("pointerdown", ev => { down = [ev.clientX, ev.clientY]; dragged = false; });
+    svg.on("pointermove", ev => {
+      if(!down) return;
+      if(Math.hypot(ev.clientX-down[0], ev.clientY-down[1]) > 7) dragged = true;
+    });
+    svg.on("pointerup", () => { down = null; });
+
+    svg.on("click", function(ev){
+      if(!opts.onPick || dragged) { dragged = false; return; }
+      const target = ev.target.closest ? ev.target.closest("path.country") : null;
+      const pt = d3.pointer(ev, g.node());
+      let ll = null; try{ ll = self.projection.invert(pt); }catch(e){}
+      opts.onPick({
+        name: target ? target.getAttribute("data-name") : null,
+        node: target, lon: ll?ll[0]:null, lat: ll?ll[1]:null
+      });
+    });
+
+    const tools = el("div","maptools");
+    const mk = (label,fn,title) => { const b=el("button",null,label); b.title=title; b.onclick=e=>{e.stopPropagation();fn();}; return b; };
+    tools.append(
+      mk("＋", ()=>svg.transition().duration(250).call(self.zoom.scaleBy,1.6), "Zoom in"),
+      mk("－", ()=>svg.transition().duration(250).call(self.zoom.scaleBy,1/1.6), "Zoom out"),
+      mk("⟳", ()=>svg.transition().duration(350).call(self.zoom.transform, d3.zoomIdentity), "Reset view")
+    );
+    wrap.appendChild(tools);
+    container.appendChild(wrap);
+    this.svg = svg; this.g = g;
+    return wrap;
+  },
+
+  nodeFor(country){
+    const f = this.featureFor(country); if(!f) return null;
+    return this.g.select('path[data-name="'+f.properties.name.replace(/"/g,'\\"')+'"]').node();
+  },
+  mark(country, cls){ const n = this.nodeFor(country); if(n) n.classList.add(cls); return n; },
+  circleAt(ll, r){
+    const p = this.projection(ll); if(!p) return;
+    this.markers.append("circle").attr("class","marker").attr("cx",p[0]).attr("cy",p[1]).attr("r",1)
+      .transition().duration(700).attr("r", r||26).style("opacity",.15);
+    this.markers.append("circle").attr("class","marker").attr("cx",p[0]).attr("cy",p[1]).attr("r",r||26);
+  },
+  zoomToCountry(country){
+    const f = this.featureFor(country); if(!f || !this.svg) return;
+    const b = this.path.bounds(f);
+    const dx = b[1][0]-b[0][0], dy = b[1][1]-b[0][1];
+    const x = (b[0][0]+b[1][0])/2, y = (b[0][1]+b[1][1])/2;
+    const k = Math.max(1, Math.min(6, .55/Math.max(dx/this.W, dy/this.H)));
+    this.svg.transition().duration(700).call(this.zoom.transform,
+      d3.zoomIdentity.translate(this.W/2,this.H/2).scale(k).translate(-x,-y));
+  }
+};
+
+const CONT_CENTRES = [
+  {name:"North America", ll:[-100,45]},
+  {name:"South America", ll:[-60,-15]},
+  {name:"Europe",        ll:[17,52]},
+  {name:"Africa",        ll:[20,3]},
+  {name:"Asia",          ll:[90,45]},
+  {name:"Oceania",       ll:[140,-25]}
+];
+
+/* rough but forgiving continent lookup, used only for the Explorer tier */
+function continentAt(lon, lat){
+  if(lon==null||lat==null) return null;
+  if(lat < -60) return "Antarctica";
+  if(lon >= 112 && lat < 0)  return "Oceania";
+  if(lon >= 155 && lat < 25) return "Oceania";
+  if(lon <= -30 && lat >= 13) return "North America";
+  if(lon <= -30 && lat < 13)  return "South America";
+  if(lon > -30 && lon <= -25 && lat < 13) return "South America";
+  if(lon >= 34 && lon <= 60 && lat >= 12 && lat <= 33) return "Asia";      // Arabia
+  if(lat >= 36 && lon >= -25 && lon <= 40) return "Europe";
+  if(lat >= 48 && lon > 40 && lon <= 65)   return "Europe";
+  if(lon >= -20 && lon <= 52 && lat < 37 && lat >= -40) return "Africa";
+  if(lon >= 26) return "Asia";
+  return null;
+}
+
+/* ================================================================
+   CONTENT POOLS
+   ================================================================ */
+function countriesFor(tier){ return COUNTRIES.filter(c => c.t <= tier); }
+function eventsFor(tier){ return EVENTS.filter(e => e.tier <= tier); }
+/* countries we can actually point at on the map */
+function mappableFor(tier){
+  return countriesFor(tier).filter(c => WorldMap.featureFor(c));
+}
+
+/* ================================================================
+   ROUND BUILDERS — each returns an array of question objects
+   ================================================================ */
+function buildFlagRound(tier){
+  const T = TIERS[tier], pool = countriesFor(tier), out = [];
+  const used = new Set();
+  const nextCountry = () => {
+    let tries = 0, c;
+    do { c = pick(pool); tries++; } while(used.has(c.n) && tries < 40);
+    used.add(c.n); return c;
+  };
+  for(let i=0;i<T.qs;i++){
+    const c = nextCountry();
+    let kind;
+    if(tier===1) kind = "flag";
+    else {
+      const kinds = ["flag","capital","capital","country-of-capital","continent"];
+      kind = pick(kinds);
+      if((kind==="capital"||kind==="country-of-capital") && c.nocap) kind = "flag";
+    }
+    const capOnly = (kind==="capital");
+    const base = pool.filter(x => x.n!==c.n && (!capOnly || !x.nocap));
+    const sameCont = base.filter(x => x.cont===c.cont);
+    const others = sample(sameCont.length>=T.choices-1 ? sameCont : base, T.choices-1);
+
+    if(kind==="flag"){
+      out.push({
+        mode:"flags", kind:"images",
+        q:"Which flag belongs to "+disp(c)+"?",
+        speak:"Which flag belongs to "+disp(c)+"?",
+        options: shuffle([c].concat(others)).map(x => ({label:disp(x), img:flagURL(x), right:x.n===c.n})),
+        subject:c, fact:c.f, answerText:disp(c)
+      });
+    } else if(kind==="capital"){
+      out.push({
+        mode:"flags", kind:"text",
+        q:"What is the capital of "+disp(c)+"?",
+        options: shuffle([c].concat(others)).map(x => ({label:x.cap, right:x.n===c.n})),
+        subject:c, fact:c.f, answerText:c.cap, flag:flagURL(c)
+      });
+    } else if(kind==="country-of-capital"){
+      out.push({
+        mode:"flags", kind:"text",
+        q:c.cap+" is the capital of which country?",
+        options: shuffle([c].concat(others)).map(x => ({label:disp(x), right:x.n===c.n})),
+        subject:c, fact:c.f, answerText:disp(c)
+      });
+    } else {
+      out.push({
+        mode:"flags", kind:"text",
+        q:"Which continent is "+disp(c)+" in?",
+        options: shuffle([c.cont].concat(sample(CONTINENTS.filter(x=>x!==c.cont), T.choices-1)))
+                  .map(x => ({label:x, right:x===c.cont})),
+        subject:c, fact:c.f, answerText:c.cont, flag:flagURL(c)
+      });
+    }
+  }
+  return out;
+}
+
+function buildMapRound(tier){
+  const T = TIERS[tier], out = [];
+  if(tier===1){
+    const conts = shuffle(CONTINENTS).concat(shuffle(CONTINENTS));
+    for(let i=0;i<T.qs;i++){
+      const name = conts[i];
+      out.push({ mode:"map", target:"continent", continent:name,
+        q:"Can you find "+name+"?", sub:"Tap the land on the map.",
+        speak:"Can you find "+name+"?",
+        fact: CONT_FACTS[name], answerText:name });
+    }
+  } else {
+    const pool = mappableFor(tier);
+    if(!pool.length) return null;
+    sample(pool, Math.min(T.qs, pool.length)).forEach(c => {
+      out.push({ mode:"map", target:"country", country:c,
+        q:"Find "+disp(c)+" on the map", sub:"Click it. Pinch or use ＋ to zoom in.",
+        hint:"It is in "+c.cont+".",
+        fact:c.f, answerText:disp(c) });
+    });
+  }
+  return out;
+}
+
+function buildWhereRound(tier){
+  const T = TIERS[tier], out = [];
+  const pool = eventsFor(tier).filter(e => tier===1 ? true : e.w.some(n => {
+    const c = COUNTRIES.find(x=>x.n===n); return c && WorldMap.featureFor(c);
+  }));
+  if(!pool.length) return null;
+  sample(pool, Math.min(T.qs, pool.length)).forEach(e => {
+    const names = e.w.map(n => COUNTRIES.find(x=>x.n===n)).filter(Boolean);
+    out.push({
+      mode:"where", event:e, countries:names, continent:e.cont,
+      target: tier===1 ? "continent" : "country",
+      q: e.t, sub: "Where in the world did this happen? Click the map.",
+      speak: e.t + ". Where in the world did this happen?",
+      hint: "Look in "+e.cont+".",
+      fact: e.f, answerText: (tier===1 ? e.cont : names.map(disp).join(" or ")) + "  ·  " + yearLabel(e.y)
+    });
+  });
+  return out;
+}
+
+function buildTimeRound(tier){
+  const cards = tier===1?3:(tier===2?4:5);
+  const rounds = tier===1?3:(tier===2?4:5);
+  const pool = eventsFor(tier), out = [];
+  for(let r=0;r<rounds;r++){
+    let chosen = sample(pool, cards);
+    // avoid duplicate years, which make ordering ambiguous
+    const years = new Set(); chosen = chosen.filter(e => years.has(e.y)?false:(years.add(e.y),true));
+    while(chosen.length<cards){ const e=pick(pool); if(!years.has(e.y)){years.add(e.y);chosen.push(e);} }
+    const correct = chosen.slice().sort((a,b)=>a.y-b.y);
+    let order = shuffle(chosen);
+    let guard = 0;
+    while(guard++<20 && order.every((e,i)=>e.y===correct[i].y)) order = shuffle(chosen);
+    out.push({ mode:"time", cards:order, correct:correct,
+      q:"Put these in order, oldest first",
+      sub:"Tap one card, then tap another to swap them.", speak:"Put these in order. Oldest first." });
+  }
+  return out;
+}
+
+const CONT_FACTS = {
+ "Africa":"Africa is the second largest continent, and the oldest human footprints in the world were found there.",
+ "Asia":"Asia is the biggest continent of all — more than half of all people live there.",
+ "Europe":"Europe is small but crowded, with about 44 countries packed together.",
+ "North America":"North America stretches from icy Greenland all the way down to hot Panama.",
+ "South America":"South America has the Amazon, the biggest rainforest on Earth.",
+ "Oceania":"Oceania is mostly ocean, with thousands of islands sprinkled across it."
+};
+
+/* ================================================================
+   GAME FLOW
+   ================================================================ */
+async function startGame(modeId){
+  state.mode = modeId; state.i = 0; state.score = 0; state.possible = 0;
+  state.streak = 0; state.best = 0; state.missed = []; state.locked = true;
+  speech.stop();
+  $("#nextBtn").style.display = "none";
+  $("#feedback").className = "feedback"; $("#feedback").innerHTML = "";
+  $("#qSub").textContent = ""; $("#progress").style.width = "0%";
+  $("#scoreChip").textContent = "⭐ 0"; $("#streakChip").textContent = "🔥 0";
+
+  const needsMap = (modeId==="map" || modeId==="where");
+  if(needsMap){
+    show("game");
+    $("#qCount").textContent = "…";
+    $("#qText").textContent = "Unrolling the map…";
+    $("#playArea").innerHTML = '<div class="mapwrap"><div class="maploading">Loading the world…</div></div>';
+    await WorldMap.load();
+    if(WorldMap.failed){
+      toast("Map data could not load — switching to a written version.");
+    }
+  }
+
+  let q = null;
+  if(modeId==="flags") q = buildFlagRound(state.tier);
+  else if(modeId==="time") q = buildTimeRound(state.tier);
+  else if(modeId==="map") q = WorldMap.failed ? buildMapFallback(state.tier) : buildMapRound(state.tier);
+  else if(modeId==="where") q = WorldMap.failed ? buildWhereFallback(state.tier) : buildWhereRound(state.tier);
+
+  if(!q || !q.length){ toast("Not enough content for that round — try another game."); show("modes"); return; }
+  state.queue = q;
+  show("game");
+  renderQuestion();
+}
+
+/* written stand-ins if the map file cannot be fetched (e.g. offline) */
+function buildMapFallback(tier){
+  const T=TIERS[tier];
+  return sample(countriesFor(tier), T.qs).map(c => ({
+    mode:"flags", kind:"text", q:"Which continent is "+disp(c)+" in?",
+    options: shuffle([c.cont].concat(sample(CONTINENTS.filter(x=>x!==c.cont),T.choices-1))).map(x=>({label:x,right:x===c.cont})),
+    subject:c, fact:c.f, answerText:c.cont
+  }));
+}
+function buildWhereFallback(tier){
+  const T=TIERS[tier];
+  return sample(eventsFor(tier), T.qs).map(e => ({
+    mode:"flags", kind:"text", q:e.t+" — where did this happen?",
+    options: shuffle([e.cont].concat(sample(CONTINENTS.filter(x=>x!==e.cont),T.choices-1))).map(x=>({label:x,right:x===e.cont})),
+    fact:e.f, answerText:e.cont+"  ·  "+yearLabel(e.y)
+  }));
+}
+
+function renderQuestion(){
+  const q = state.queue[state.i];
+  state.locked = false; state.tries = 0;
+  $("#feedback").className = "feedback";
+  $("#feedback").innerHTML = "";
+  $("#nextBtn").style.display = "none";
+  $("#qCount").textContent = (state.i+1)+" / "+state.queue.length;
+  $("#progress").style.width = (state.i/state.queue.length*100)+"%";
+  $("#scoreChip").textContent = "⭐ "+fmtScore(state.score);
+  $("#streakChip").textContent = "🔥 "+state.streak;
+  $("#qText").textContent = q.q;
+  $("#qSub").textContent = q.sub || "";
+  speech.say(q.speak || q.q);
+
+  const area = $("#playArea"); area.innerHTML = "";
+  if(q.mode==="flags") renderChoice(q, area);
+  else if(q.mode==="time") renderTimeline(q, area);
+  else renderMapQuestion(q, area);
+}
+
+function fmtScore(s){ return Math.round(s*10)/10; }
+
+/* ---------- multiple choice ---------- */
+function renderChoice(q, area){
+  const box = el("div","answers "+(q.kind==="images"?"flags":"two"));
+  if(q.flag && q.kind==="text"){
+    const f = el("div"); f.style.cssText="margin:.4rem 0 .2rem";
+    const im = new Image(); im.src=q.flag; im.alt=""; im.style.cssText="height:2.4rem;border-radius:.25rem;box-shadow:0 1px 5px rgba(0,0,0,.25)";
+    f.appendChild(im); area.appendChild(f);
+  }
+  q.options.forEach(o => {
+    const b = el("button","ans"+(q.kind==="images"?" flagbtn":""));
+    if(q.kind==="images"){
+      const im = new Image(); im.src=o.img; im.alt=o.label; im.loading="lazy";
+      b.appendChild(im);
+      if(state.tier>1) b.appendChild(el("span",null,esc(o.label)));
+    } else {
+      b.textContent = o.label;
+    }
+    b.onclick = () => {
+      if(state.locked) return; state.locked = true;
+      Array.from(box.children).forEach(x => x.disabled = true);
+      const right = !!o.right;
+      Array.from(box.children).forEach((x,i) => {
+        if(q.options[i].right) x.classList.add("right");
+      });
+      if(!right) b.classList.add("wrong");
+      award(right?1:0, q, right);
+    };
+    box.appendChild(b);
+  });
+  area.appendChild(box);
+}
+
+/* ---------- map question ---------- */
+function renderMapQuestion(q, area){
+  const isCont = q.target==="continent";
+  WorldMap.render(area, {
+    labels: isCont,
+    onPick: ({name, node, lon, lat}) => {
+      if(state.locked) return;
+      if(!name){ toast(isCont ? "That's the sea — try clicking on land." : "That's open water — click on a country."); return; }
+      let right;
+      if(isCont){
+        right = continentAt(lon,lat) === (q.continent || (q.country&&q.country.cont));
+      } else {
+        const targets = (q.mode==="where" ? q.countries : [q.country]);
+        right = targets.some(c => { const f = WorldMap.featureFor(c); return f && f.properties.name===name; });
+      }
+      if(right){
+        if(node) node.classList.add("pick-right");
+        if(isCont) WorldMap.circleAt(centreOf(q.continent), 30);
+        state.locked = true;
+        award(state.tries===0?1:0.5, q, true);
+      } else {
+        state.tries++;
+        if(node) node.classList.add("pick-wrong");
+        if(state.tries===1 && state.tier<3){
+          flash(q.hint || "Not quite — have another go.");
+          setTimeout(()=>{ if(node) node.classList.remove("pick-wrong"); }, 900);
+        } else {
+          state.locked = true;
+          revealMapAnswer(q, isCont);
+          award(0, q, false);
+        }
+      }
+    }
+  });
+  if(q.hint && state.tier===2){ const h = el("div","tlhint",esc(q.hint)); area.appendChild(h); }
+  const skip = el("div","tlhint");
+  const sb = el("button","chip",'🤷 Show me');
+  sb.style.cssText="background:rgba(13,27,42,.08);border-color:var(--line);color:var(--ink)";
+  sb.onclick = () => { if(state.locked) return; state.locked=true; revealMapAnswer(q,isCont); award(0,q,false); };
+  skip.appendChild(sb); area.appendChild(skip);
+}
+
+function centreOf(name){ const c = CONT_CENTRES.find(x=>x.name===name); return c?c.ll:[0,0]; }
+
+function revealMapAnswer(q, isCont){
+  if(isCont){
+    WorldMap.circleAt(centreOf(q.continent || (q.country&&q.country.cont)), 34);
+  } else {
+    const targets = (q.mode==="where" ? q.countries : [q.country]);
+    targets.forEach(c => WorldMap.mark(c,"reveal"));
+    if(targets[0]) WorldMap.zoomToCountry(targets[0]);
+  }
+}
+
+function flash(msg){
+  const f = $("#feedback");
+  f.className = "feedback bad show"; f.innerHTML = "<b>"+esc(msg)+"</b>";
+  speech.say(msg);
+  clearTimeout(flash._t);
+  flash._t = setTimeout(()=>{ if(!state.locked){ f.className="feedback"; f.innerHTML=""; } }, 2600);
+}
+
+/* ---------- timeline ---------- */
+function renderTimeline(q, area){
+  let order = q.cards.slice();
+  let sel = -1;
+  const list = el("div","tl");
+  const draw = () => {
+    list.innerHTML = "";
+    order.forEach((e,i) => {
+      const c = el("button","tlcard"+(sel===i?" sel":""));
+      c.appendChild(el("span","num",String(i+1)));
+      c.appendChild(el("span",null,esc(e.t)));
+      c.appendChild(el("span","yr",yearLabel(e.y)));
+      c.onclick = () => {
+        if(state.locked) return;
+        if(sel===-1){ sel=i; speech.say(e.t); }
+        else if(sel===i){ sel=-1; }
+        else { const t=order[sel]; order[sel]=order[i]; order[i]=t; sel=-1; }
+        draw();
+      };
+      list.appendChild(c);
+    });
+  };
+  draw();
+  area.appendChild(list);
+  area.appendChild(el("div","tlhint","Oldest at the top, newest at the bottom."));
+
+  const check = el("button","btn","Check the order");
+  check.style.marginTop = ".9rem";
+  check.onclick = () => {
+    if(state.locked) return; state.locked = true;
+    check.style.display = "none";
+    let hits = 0;
+    Array.from(list.children).forEach((node,i) => {
+      node.classList.add("done");
+      const ok = order[i].y === q.correct[i].y;
+      node.classList.add(ok?"ok":"bad");
+      if(ok) hits++;
+    });
+    const frac = hits/order.length;
+    const perfect = hits===order.length;
+    const anchor = q.correct[Math.min(1,q.correct.length-1)];
+    award(frac,
+      { fact: anchor.f, answerText: q.correct.map(e=>yearLabel(e.y)+" — "+e.t).join("  →  ") },
+      perfect,
+      perfect ? null : "You placed "+hits+" of "+order.length+" correctly.");
+  };
+  area.appendChild(check);
+}
+
+/* ---------- scoring & feedback ---------- */
+function award(points, q, right, overrideMsg){
+  state.score += points; state.possible += 1;
+  if(right){ state.streak++; state.best = Math.max(state.best, state.streak); }
+  else { state.streak = 0; if(q.answerText) state.missed.push({t:q.answerText, d:q.fact||""}); }
+
+  $("#scoreChip").textContent = "⭐ "+fmtScore(state.score);
+  $("#streakChip").textContent = "🔥 "+state.streak;
+  $("#progress").style.width = ((state.i+1)/state.queue.length*100)+"%";
+
+  const f = $("#feedback");
+  const head = right ? pick(PRAISE) : (overrideMsg || "Not this time.");
+  const ans  = (!right && q.answerText) ? "<br><b>"+esc(q.answerText)+"</b>" : "";
+  f.className = "feedback show " + (right?"good":"bad");
+  f.innerHTML = "<b>"+esc(head)+"</b>" + ans +
+                (q.fact ? '<span class="did">'+esc(q.fact)+'</span>' : "");
+  speech.say(head + ". " + (right?"":(q.answerText||"")+". ") + (q.fact||""));
+
+  const nb = $("#nextBtn");
+  nb.style.display = "";
+  nb.textContent = (state.i === state.queue.length-1) ? "See how you did →" : "Next →";
+  nb.focus({preventScroll:true});
+}
+
+const PRAISE = ["Yes!","Exactly right.","Spot on.","That's it.","Nicely done.","Correct!","You knew that one."];
+
+function nextQuestion(){
+  speech.stop();
+  if(state.i < state.queue.length-1){ state.i++; renderQuestion(); }
+  else finish();
+}
+
+/* ---------- results ---------- */
+function finish(){
+  const pct = state.possible ? state.score/state.possible : 0;
+  const stars = pct>=.95?5:pct>=.8?4:pct>=.6?3:pct>=.4?2:pct>0?1:0;
+  const key = "best_"+state.mode+"_"+state.tier;
+  const prevBest = store.get(key,0);
+  const isRecord = pct > prevBest;
+  if(isRecord) store.set(key, Math.round(pct*100)/100);
+  store.set("played", (store.get("played",0)|0) + 1);
+
+  const mode = MODES.find(m=>m.id===state.mode) || {name:"Round", emo:"🌍"};
+  const msg = pct>=.95 ? "Extraordinary. You know this world."
+            : pct>=.8  ? "Strong. You are getting hard to catch out."
+            : pct>=.6  ? "Good going — the map is starting to stick."
+            : pct>=.35 ? "A solid start. Every miss is a fact you now own."
+            : "The best way to learn a map is to get it wrong first. Go again.";
+
+  const c = $("#resultCard");
+  c.innerHTML =
+    '<div class="big">'+mode.emo+'</div>'+
+    '<div class="stars">'+"★".repeat(stars)+"☆".repeat(5-stars)+'</div>'+
+    '<h2>'+fmtScore(state.score)+' out of '+state.possible+'</h2>'+
+    '<p>'+esc(msg)+'</p>'+
+    (state.best>2 ? '<p>Best streak this round: <b>'+state.best+'</b> 🔥</p>' : '')+
+    (isRecord && state.possible>3 ? '<p><b>New personal best for '+esc(mode.name)+'.</b></p>' : '');
+
+  if(state.missed.length){
+    const box = el("div","missed");
+    box.appendChild(el("h4",null,"Worth remembering"));
+    const ul = el("ul");
+    state.missed.slice(0,8).forEach(m => {
+      ul.appendChild(el("li",null,"<b>"+esc(m.t)+"</b>"+(m.d?" — "+esc(m.d):"")));
+    });
+    box.appendChild(ul); c.appendChild(box);
+  }
+
+  const row = el("div","row");
+  const again = el("button","btn big","Play again");
+  again.onclick = () => startGame(state.mode);
+  const other = el("button","btn ghost","Another game");
+  other.onclick = () => openModes();
+  const lvl = el("button","btn ghost","Change level");
+  lvl.onclick = () => show("home");
+  row.append(again, other, lvl);
+  c.appendChild(row);
+
+  speech.say(msg);
+  show("result");
+}
+
+/* ================================================================
+   HOME / MODE SCREENS
+   ================================================================ */
+function renderHome(){
+  const grid = $("#tierGrid"); grid.innerHTML = "";
+  [1,2,3].forEach(k => {
+    const T = TIERS[k];
+    const b = el("button","tier");
+    b.innerHTML = '<span class="emo">'+T.emo+'</span><span class="ag">'+T.ages+'</span>'+
+                  '<span class="nm">'+T.name+'</span><span class="ds">'+T.desc+'</span>';
+    b.onclick = () => setTier(k);
+    grid.appendChild(b);
+  });
+  $("#factbar").innerHTML = "<b>Did you know</b> — " + pick(HOOKS);
+}
+
+function setTier(k){
+  state.tier = k;
+  document.body.dataset.tier = k;
+  $("#tierChip").textContent = TIERS[k].emo+" "+TIERS[k].name;
+  speech.on = (k===1) ? true : store.get("sound", false);
+  $("#soundBtn").setAttribute("aria-pressed", String(speech.on));
+  store.set("tier", k);
+  openModes();
+}
+
+function openModes(){
+  $("#modesTitle").textContent = TIERS[state.tier].emo+" "+TIERS[state.tier].name;
+  $("#modesSub").textContent = TIERS[state.tier].desc;
+  const grid = $("#modeGrid"); grid.innerHTML = "";
+  MODES.forEach(m => {
+    const best = store.get("best_"+m.id+"_"+state.tier, 0);
+    const b = el("button","mode");
+    b.innerHTML = '<span class="emo">'+m.emo+'</span><div><h3>'+m.name+'</h3><p>'+m.desc+'</p>'+
+      (best>0 ? '<div class="best">Your best: '+Math.round(best*100)+'%</div>' : '')+'</div>';
+    b.onclick = () => startGame(m.id);
+    grid.appendChild(b);
+  });
+  show("modes");
+  WorldMap.load(); // warm the cache while they choose
+}
+
+/* ================================================================
+   WIRING
+   ================================================================ */
+$("#nextBtn").onclick = nextQuestion;
+$("#homeBtn").onclick = () => { speech.stop(); show("home"); $("#factbar").innerHTML = "<b>Did you know</b> — " + pick(HOOKS); };
+$("#speakBtn").onclick = () => {
+  const q = state.queue[state.i];
+  if(!speech.on){ speech.on = true; $("#soundBtn").setAttribute("aria-pressed","true"); store.set("sound",true); }
+  if(q) speech.say(q.speak || q.q);
+};
+$("#soundBtn").onclick = function(){
+  speech.on = !speech.on;
+  this.setAttribute("aria-pressed", String(speech.on));
+  store.set("sound", speech.on);
+  if(speech.on) speech.say("Reading aloud is on.");
+  else speech.stop();
+};
+document.querySelectorAll("[data-goto]").forEach(b => {
+  b.onclick = () => { speech.stop(); b.dataset.goto==="home" ? show("home") : openModes(); };
+});
+document.addEventListener("keydown", e => {
+  const inGame = !$("#screen-game").classList.contains("hidden");
+  const onButton = e.target && e.target.tagName==="BUTTON";
+  if(e.key==="Enter" && inGame && !onButton && $("#nextBtn").style.display!=="none") nextQuestion();
+  if(e.key==="Escape"){ speech.stop(); show("home"); }
+});
+
+/* boot */
+speech.on = store.get("sound", false);
+$("#soundBtn").setAttribute("aria-pressed", String(speech.on));
+renderHome();
+show("home");
+const savedTier = store.get("tier", null);
+if(savedTier){ document.body.dataset.tier = savedTier; state.tier = savedTier;
+  $("#tierChip").textContent = TIERS[savedTier].emo+" "+TIERS[savedTier].name; }
+WorldMap.load();
+
+})();
+</script>
+</body>
+</html>
