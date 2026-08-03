@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
-<title>Atlas &amp; Ages — a world geography and history game for every age</title>
+<title>Atlas &amp; Ages - a world geography and history game for every age</title>
 <meta name="description" content="A free, playable world geography and world history game. Three difficulty tiers from age 3 to 100. Map challenges, flags, capitals, timelines and history hotspots.">
 <meta name="theme-color" content="#0d1b2a">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
 <style>
 /* ============================================================
-   ATLAS & AGES — design system
+   ATLAS - design system
    Tier scaling: every size derives from --u. Changing --u on
    <body data-tier> rescales the whole UI for younger players.
    ============================================================ */
@@ -236,7 +236,7 @@ footer a{color:rgba(240,236,226,.8)}
   <section id="screen-home">
     <div class="hero">
       <h1>Atlas &amp; Ages</h1>
-      <p>The whole world, and everything that ever happened on it — as a game.
+      <p>The whole world, and everything that ever happened on it - as a game.
          Pick the level that fits you. Nothing is timed, nothing is lost, and every wrong answer teaches you something.</p>
     </div>
     <div class="tiers" id="tierGrid"></div>
@@ -279,7 +279,7 @@ footer a{color:rgba(240,236,226,.8)}
   </section>
 
   <footer>
-    Built for people who love maps and the past. Content is deliberately editable — open
+    Built for people who love maps and the past. Content is deliberately editable - open
     <code>index.html</code> and look for <code>COUNTRIES</code> and <code>EVENTS</code>.<br>
     Map data © <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain) via world-atlas ·
     Flags via <a href="https://flagcdn.com" target="_blank" rel="noopener">flagcdn</a>.
@@ -291,7 +291,7 @@ footer a{color:rgba(240,236,226,.8)}
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 <script>
 /* ================================================================
-   CONTENT — edit freely. This is the heart of the game.
+   CONTENT - edit freely. This is the heart of the game.
    COUNTRIES: n=name  c=ISO2 (for flag image)  cap=capital
               cont=continent  t=lowest tier that uses it (1,2,3)
               a=[alternate names used by the map file]
@@ -304,17 +304,17 @@ const COUNTRIES = [
 /* --- Tier 1: the famous shapes and flags every child meets first --- */
 {n:"United States of America",sn:"United States",c:"us",cap:"Washington, D.C.",cont:"North America",t:1,a:["United States of America","United States"],f:"Fifty states, six time zones, and a flag whose stars have been redrawn 27 times."},
 {n:"Canada",c:"ca",cap:"Ottawa",cont:"North America",t:1,f:"It has more lakes than every other country on Earth combined."},
-{n:"Mexico",c:"mx",cap:"Mexico City",cont:"North America",t:1,f:"Mexico City is sinking about 20 cm a year — it was built on a drained lake."},
+{n:"Mexico",c:"mx",cap:"Mexico City",cont:"North America",t:1,f:"Mexico City is sinking about 20 cm a year - it was built on a drained lake."},
 {n:"Brazil",c:"br",cap:"Brasília",cont:"South America",t:1,f:"Brasília was built from empty scrubland in just 41 months, and from above it looks like an aeroplane."},
 {n:"United Kingdom",c:"gb",cap:"London",cont:"Europe",t:1,f:"Four countries in one: England, Scotland, Wales and Northern Ireland."},
-{n:"France",c:"fr",cap:"Paris",cont:"Europe",t:1,f:"France has land on five continents — French Guiana in South America is part of the EU."},
+{n:"France",c:"fr",cap:"Paris",cont:"Europe",t:1,f:"France has land on five continents - French Guiana in South America is part of the EU."},
 {n:"Spain",c:"es",cap:"Madrid",cont:"Europe",t:1,f:"Madrid sits almost exactly at the centre of Spain, and is the highest capital in mainland Europe."},
 {n:"Italy",c:"it",cap:"Rome",cont:"Europe",t:1,f:"Two whole countries sit inside it: Vatican City and San Marino."},
 {n:"Germany",c:"de",cap:"Berlin",cont:"Europe",t:1,f:"Berlin was split by a wall for 28 years; you can still walk the line it took."},
 {n:"Egypt",c:"eg",cap:"Cairo",cont:"Africa",t:1,f:"The pyramids were already 2,000 years old when Cleopatra was born."},
 {n:"Nigeria",c:"ng",cap:"Abuja",cont:"Africa",t:1,f:"One in every six Africans is Nigerian, and over 500 languages are spoken there."},
 {n:"South Africa",c:"za",cap:"Pretoria",cont:"Africa",t:1,f:"It has three capitals: Pretoria governs, Cape Town legislates, Bloemfontein judges."},
-{n:"India",c:"in",cap:"New Delhi",cont:"Asia",t:1,f:"The world's largest democracy — a single election can involve over 600 million voters."},
+{n:"India",c:"in",cap:"New Delhi",cont:"Asia",t:1,f:"The world's largest democracy - a single election can involve over 600 million voters."},
 {n:"China",c:"cn",cap:"Beijing",cont:"Asia",t:1,f:"The whole country runs on one time zone, though it spans five zones' worth of sky."},
 {n:"Japan",c:"jp",cap:"Tokyo",cont:"Asia",t:1,f:"Made of 14,000+ islands; the four biggest hold almost everyone."},
 {n:"Australia",c:"au",cap:"Canberra",cont:"Oceania",t:1,f:"Canberra was chosen as capital because Sydney and Melbourne could not stop arguing."},
@@ -322,28 +322,28 @@ const COUNTRIES = [
 
 /* --- Tier 2: the world an 8-year-old can grow into --- */
 {n:"Argentina",c:"ar",cap:"Buenos Aires",cont:"South America",t:2,f:"Home to Aconcagua, the highest mountain outside Asia."},
-{n:"Chile",c:"cl",cap:"Santiago",cont:"South America",t:2,f:"4,300 km long and never more than 350 km wide — a country shaped like a ribbon."},
+{n:"Chile",c:"cl",cap:"Santiago",cont:"South America",t:2,f:"4,300 km long and never more than 350 km wide - a country shaped like a ribbon."},
 {n:"Peru",c:"pe",cap:"Lima",cont:"South America",t:2,f:"Machu Picchu was never found by the Spanish, which is why it still stands."},
 {n:"Colombia",c:"co",cap:"Bogotá",cont:"South America",t:2,f:"The only South American country touching both the Pacific and the Caribbean."},
 {n:"Cuba",c:"cu",cap:"Havana",cont:"North America",t:2,f:"The largest island in the Caribbean, closer to Florida than Florida is to Georgia's far corner."},
 {n:"Greece",c:"gr",cap:"Athens",cont:"Europe",t:2,f:"Around 6,000 islands, of which roughly 227 are inhabited."},
-{n:"Portugal",c:"pt",cap:"Lisbon",cont:"Europe",t:2,f:"Its borders have barely moved since 1297 — among the oldest in Europe."},
+{n:"Portugal",c:"pt",cap:"Lisbon",cont:"Europe",t:2,f:"Its borders have barely moved since 1297 - among the oldest in Europe."},
 {n:"Netherlands",c:"nl",cap:"Amsterdam",cont:"Europe",t:2,f:"A quarter of it lies below sea level; the government actually sits in The Hague."},
 {n:"Belgium",c:"be",cap:"Brussels",cont:"Europe",t:2,f:"Brussels hosts both the EU and NATO, making it a kind of capital of Europe."},
 {n:"Switzerland",c:"ch",cap:"Bern",cont:"Europe",t:2,f:"Four official languages, and it has not fought a foreign war since 1815."},
 {n:"Austria",c:"at",cap:"Vienna",cont:"Europe",t:2,f:"Vienna's drinking water arrives by gravity from Alpine springs 100 km away."},
-{n:"Sweden",c:"se",cap:"Stockholm",cont:"Europe",t:2,f:"Built across 14 islands — Stockholm is stitched together by 57 bridges."},
+{n:"Sweden",c:"se",cap:"Stockholm",cont:"Europe",t:2,f:"Built across 14 islands - Stockholm is stitched together by 57 bridges."},
 {n:"Norway",c:"no",cap:"Oslo",cont:"Europe",t:2,f:"Its coastline, counting fjords, is long enough to wrap the equator twice."},
 {n:"Denmark",c:"dk",cap:"Copenhagen",cont:"Europe",t:2,f:"The Dannebrog is the oldest national flag still in use, flown since the 1300s."},
-{n:"Finland",c:"fi",cap:"Helsinki",cont:"Europe",t:2,f:"188,000 lakes — more lakes per person than any country on Earth."},
-{n:"Iceland",c:"is",cap:"Reykjavík",cont:"Europe",t:2,f:"Its parliament, the Althing, began in 930 CE — the oldest still running."},
-{n:"Ireland",c:"ie",cap:"Dublin",cont:"Europe",t:2,f:"There are no wild snakes — the sea arrived before they could."},
+{n:"Finland",c:"fi",cap:"Helsinki",cont:"Europe",t:2,f:"188,000 lakes - more lakes per person than any country on Earth."},
+{n:"Iceland",c:"is",cap:"Reykjavík",cont:"Europe",t:2,f:"Its parliament, the Althing, began in 930 CE - the oldest still running."},
+{n:"Ireland",c:"ie",cap:"Dublin",cont:"Europe",t:2,f:"There are no wild snakes - the sea arrived before they could."},
 {n:"Poland",c:"pl",cap:"Warsaw",cont:"Europe",t:2,f:"Warsaw's old town is a careful post-war rebuild, copied from 18th-century paintings."},
 {n:"Ukraine",c:"ua",cap:"Kyiv",cont:"Europe",t:2,f:"The largest country entirely within Europe, and its blue-and-yellow flag means sky over wheat."},
 {n:"Czechia",c:"cz",cap:"Prague",cont:"Europe",t:2,a:["Czechia","Czech Rep.","Czech Republic"],f:"Prague Castle is the largest ancient castle complex in the world."},
 {n:"Hungary",c:"hu",cap:"Budapest",cont:"Europe",t:2,f:"Buda and Pest were two cities until 1873; the Danube still divides them."},
 {n:"Romania",c:"ro",cap:"Bucharest",cont:"Europe",t:2,f:"The Danube Delta here is Europe's largest surviving wetland."},
-{n:"Turkey",c:"tr",cap:"Ankara",cont:"Asia",t:2,a:["Turkey","Türkiye"],f:"Istanbul is the only city standing on two continents — but Ankara is the capital."},
+{n:"Turkey",c:"tr",cap:"Ankara",cont:"Asia",t:2,a:["Turkey","Türkiye"],f:"Istanbul is the only city standing on two continents - but Ankara is the capital."},
 {n:"Israel",c:"il",cap:"Jerusalem",cont:"Asia",t:2,nocap:1,f:"The Dead Sea shore here is the lowest dry land on Earth, 430 m below sea level."},
 {n:"Saudi Arabia",c:"sa",cap:"Riyadh",cont:"Asia",t:2,f:"There is not a single permanent river in the entire country."},
 {n:"Iran",c:"ir",cap:"Tehran",cont:"Asia",t:2,f:"Persian is written in Arabic script but is not an Arabic language at all."},
@@ -357,11 +357,11 @@ const COUNTRIES = [
 {n:"South Korea",c:"kr",cap:"Seoul",cont:"Asia",t:2,f:"Hangul, its alphabet, was designed on purpose in 1443 to be learnable in a morning."},
 {n:"North Korea",c:"kp",cap:"Pyongyang",cont:"Asia",t:2,f:"Separated from South Korea by a 4 km-wide strip that has become an accidental nature reserve."},
 {n:"Malaysia",c:"my",cap:"Kuala Lumpur",cont:"Asia",t:2,f:"Split in two by the South China Sea, with rainforest 130 million years old."},
-{n:"Singapore",c:"sg",cap:"Singapore",cont:"Asia",t:2,f:"A country, a city and an island all at once — and it has grown 25% by reclaiming land."},
+{n:"Singapore",c:"sg",cap:"Singapore",cont:"Asia",t:2,f:"A country, a city and an island all at once - and it has grown 25% by reclaiming land."},
 {n:"New Zealand",c:"nz",cap:"Wellington",cont:"Oceania",t:2,f:"Wellington is the southernmost capital city in the world."},
 {n:"Kenya",c:"ke",cap:"Nairobi",cont:"Africa",t:2,f:"The equator runs straight through it, and Nairobi has a national park inside the city."},
 {n:"Ethiopia",c:"et",cap:"Addis Ababa",cont:"Africa",t:2,f:"It keeps its own 13-month calendar and was never colonised."},
-{n:"Morocco",c:"ma",cap:"Rabat",cont:"Africa",t:2,f:"You can see Spain from its northern coast — 14 km across the Strait of Gibraltar."},
+{n:"Morocco",c:"ma",cap:"Rabat",cont:"Africa",t:2,f:"You can see Spain from its northern coast - 14 km across the Strait of Gibraltar."},
 {n:"Algeria",c:"dz",cap:"Algiers",cont:"Africa",t:2,f:"Africa's largest country, and four-fifths of it is Sahara."},
 {n:"Ghana",c:"gh",cap:"Accra",cont:"Africa",t:2,f:"In 1957 it became the first sub-Saharan colony to win independence."},
 {n:"Tanzania",c:"tz",cap:"Dodoma",cont:"Africa",t:2,f:"Kilimanjaro, Serengeti and Zanzibar are all here; the capital moved to Dodoma in 1974."},
@@ -369,42 +369,42 @@ const COUNTRIES = [
 
 /* --- Tier 3: for the serious map-lover --- */
 {n:"Kazakhstan",c:"kz",cap:"Astana",cont:"Asia",t:3,f:"The largest landlocked country in the world, bigger than Western Europe."},
-{n:"Uzbekistan",c:"uz",cap:"Tashkent",cont:"Asia",t:3,f:"One of only two doubly landlocked countries — you must cross two borders to reach a sea."},
+{n:"Uzbekistan",c:"uz",cap:"Tashkent",cont:"Asia",t:3,f:"One of only two doubly landlocked countries - you must cross two borders to reach a sea."},
 {n:"Mongolia",c:"mn",cap:"Ulaanbaatar",cont:"Asia",t:3,f:"The least densely populated sovereign country, and the coldest capital on Earth."},
 {n:"Nepal",c:"np",cap:"Kathmandu",cont:"Asia",t:3,f:"The only country with a non-rectangular flag."},
 {n:"Sri Lanka",c:"lk",cap:"Sri Jayawardenepura Kotte",cont:"Asia",t:3,f:"The official capital is Sri Jayawardenepura Kotte; Colombo is the big city."},
-{n:"Myanmar",c:"mm",cap:"Naypyidaw",cont:"Asia",t:3,f:"Naypyidaw was built in secret and unveiled in 2005 — it has 20-lane empty highways."},
+{n:"Myanmar",c:"mm",cap:"Naypyidaw",cont:"Asia",t:3,f:"Naypyidaw was built in secret and unveiled in 2005 - it has 20-lane empty highways."},
 {n:"Cambodia",c:"kh",cap:"Phnom Penh",cont:"Asia",t:3,f:"Angkor Wat, the largest religious monument ever built, is on its flag."},
 {n:"Laos",c:"la",cap:"Vientiane",cont:"Asia",t:3,a:["Laos","Lao PDR"],f:"The only landlocked country in Southeast Asia."},
-{n:"Azerbaijan",c:"az",cap:"Baku",cont:"Asia",t:3,f:"Baku sits 28 m below sea level — the lowest-lying capital city."},
+{n:"Azerbaijan",c:"az",cap:"Baku",cont:"Asia",t:3,f:"Baku sits 28 m below sea level - the lowest-lying capital city."},
 {n:"Georgia",c:"ge",cap:"Tbilisi",cont:"Asia",t:3,f:"Wine has been made here for 8,000 years, the oldest tradition known."},
 {n:"Armenia",c:"am",cap:"Yerevan",cont:"Asia",t:3,f:"In 301 CE it became the first state to adopt Christianity officially."},
 {n:"Jordan",c:"jo",cap:"Amman",cont:"Asia",t:3,f:"Petra was carved into rose-coloured cliffs by the Nabataeans over 2,000 years ago."},
 {n:"Lebanon",c:"lb",cap:"Beirut",cont:"Asia",t:3,f:"Byblos here may be the oldest continuously inhabited city in the world."},
 {n:"Oman",c:"om",cap:"Muscat",cont:"Asia",t:3,f:"Once ran an empire reaching Zanzibar; Swahili is still spoken in parts of Muscat."},
-{n:"United Arab Emirates",c:"ae",cap:"Abu Dhabi",cont:"Asia",t:3,f:"Seven emirates in a federation — and Dubai is not the capital."},
+{n:"United Arab Emirates",c:"ae",cap:"Abu Dhabi",cont:"Asia",t:3,f:"Seven emirates in a federation - and Dubai is not the capital."},
 {n:"Qatar",c:"qa",cap:"Doha",cont:"Asia",t:3,f:"A peninsula smaller than Yorkshire, sitting on the third-largest gas reserve on Earth."},
-{n:"Yemen",c:"ye",cap:"Sanaa",cont:"Asia",t:3,f:"Shibam has 500-year-old mud skyscrapers — the 'Manhattan of the desert'."},
+{n:"Yemen",c:"ye",cap:"Sanaa",cont:"Asia",t:3,f:"Shibam has 500-year-old mud skyscrapers - the 'Manhattan of the desert'."},
 {n:"Tunisia",c:"tn",cap:"Tunis",cont:"Africa",t:3,f:"Ancient Carthage, Rome's great rival, stood on the edge of modern Tunis."},
 {n:"Libya",c:"ly",cap:"Tripoli",cont:"Africa",t:3,f:"Ninety percent desert, yet it pumps fossil water from beneath the Sahara to its cities."},
-{n:"Sudan",c:"sd",cap:"Khartoum",cont:"Africa",t:3,f:"It has more pyramids than Egypt — around 200 of them, built by the kingdom of Kush."},
+{n:"Sudan",c:"sd",cap:"Khartoum",cont:"Africa",t:3,f:"It has more pyramids than Egypt - around 200 of them, built by the kingdom of Kush."},
 {n:"Senegal",c:"sn",cap:"Dakar",cont:"Africa",t:3,f:"Dakar is the westernmost point of mainland Africa."},
 {n:"Mali",c:"ml",cap:"Bamako",cont:"Africa",t:3,f:"Timbuktu's libraries held hundreds of thousands of manuscripts."},
 {n:"Niger",c:"ne",cap:"Niamey",cont:"Africa",t:3,f:"The Sahara covers 80% of it, yet the Niger River threads through the southwest."},
 {n:"Chad",c:"td",cap:"N'Djamena",cont:"Africa",t:3,f:"Lake Chad has shrunk by more than 90% since the 1960s."},
-{n:"Cameroon",c:"cm",cap:"Yaoundé",cont:"Africa",t:3,f:"Called 'Africa in miniature' — it has desert, rainforest, mountains and coast."},
+{n:"Cameroon",c:"cm",cap:"Yaoundé",cont:"Africa",t:3,f:"Called 'Africa in miniature' - it has desert, rainforest, mountains and coast."},
 {n:"Angola",c:"ao",cap:"Luanda",cont:"Africa",t:3,f:"Portuguese is the official language, spoken by more people here than in Portugal."},
 {n:"Zambia",c:"zm",cap:"Lusaka",cont:"Africa",t:3,f:"Victoria Falls, which locals call 'the smoke that thunders', is on its border."},
 {n:"Zimbabwe",c:"zw",cap:"Harare",cont:"Africa",t:3,f:"Named after Great Zimbabwe, a stone city built without mortar in the 11th century."},
 {n:"Mozambique",c:"mz",cap:"Maputo",cont:"Africa",t:3,f:"The only national flag with a modern rifle on it."},
 {n:"Madagascar",c:"mg",cap:"Antananarivo",cont:"Africa",t:3,f:"Around 90% of its wildlife exists nowhere else on Earth."},
 {n:"Namibia",c:"na",cap:"Windhoek",cont:"Africa",t:3,f:"The Namib is the oldest desert in the world, at least 55 million years old."},
-{n:"Botswana",c:"bw",cap:"Gaborone",cont:"Africa",t:3,f:"The Okavango River never reaches the sea — it empties into a delta in the Kalahari."},
+{n:"Botswana",c:"bw",cap:"Gaborone",cont:"Africa",t:3,f:"The Okavango River never reaches the sea - it empties into a delta in the Kalahari."},
 {n:"Uruguay",c:"uy",cap:"Montevideo",cont:"South America",t:3,f:"It won the very first football World Cup, at home, in 1930."},
 {n:"Paraguay",c:"py",cap:"Asunción",cont:"South America",t:3,f:"Guaraní is an official language and most of the country speaks it."},
 {n:"Bolivia",c:"bo",cap:"Sucre",cont:"South America",t:3,f:"Sucre is the constitutional capital; La Paz is the seat of government and the highest in the world."},
 {n:"Ecuador",c:"ec",cap:"Quito",cont:"South America",t:3,f:"Because Earth bulges at the equator, Mount Chimborazo's peak is the point farthest from Earth's centre."},
-{n:"Venezuela",c:"ve",cap:"Caracas",cont:"South America",t:3,f:"Angel Falls drops 979 m — so far that much of the water becomes mist before landing."},
+{n:"Venezuela",c:"ve",cap:"Caracas",cont:"South America",t:3,f:"Angel Falls drops 979 m - so far that much of the water becomes mist before landing."},
 {n:"Guatemala",c:"gt",cap:"Guatemala City",cont:"North America",t:3,f:"Tikal's Maya temples rise straight out of the rainforest canopy."},
 {n:"Costa Rica",c:"cr",cap:"San José",cont:"North America",t:3,f:"It abolished its army in 1949 and spent the money on schools."},
 {n:"Panama",c:"pa",cap:"Panama City",cont:"North America",t:3,f:"Because of how the isthmus bends, you sail east through the canal to reach the Pacific."},
@@ -420,22 +420,22 @@ const COUNTRIES = [
 {n:"Latvia",c:"lv",cap:"Riga",cont:"Europe",t:3,f:"Riga has the finest collection of Art Nouveau buildings anywhere."},
 {n:"Estonia",c:"ee",cap:"Tallinn",cont:"Europe",t:3,f:"You can become a digital resident of Estonia without ever visiting."},
 {n:"Belarus",c:"by",cap:"Minsk",cont:"Europe",t:3,f:"Białowieża Forest here is the last great primeval forest of lowland Europe."},
-{n:"Papua New Guinea",c:"pg",cap:"Port Moresby",cont:"Oceania",t:3,f:"More than 800 languages are spoken here — a tenth of all languages on Earth."},
+{n:"Papua New Guinea",c:"pg",cap:"Port Moresby",cont:"Oceania",t:3,f:"More than 800 languages are spoken here - a tenth of all languages on Earth."},
 {n:"Fiji",c:"fj",cap:"Suva",cont:"Oceania",t:3,f:"About 330 islands, and roughly a third of them have nobody living on them."}
 ];
 
 const EVENTS = [
-/* tier 1 — big, picture-book moments, chosen so the order is intuitive */
+/* tier 1 - big, picture-book moments, chosen so the order is intuitive */
 {y:-2560,t:"The Great Pyramid is built at Giza",w:["Egypt"],cont:"Africa",tier:1,f:"It stayed the tallest building humans had ever made for about 3,800 years."},
 {y:-221,t:"China is united and the Great Wall begun",w:["China"],cont:"Asia",tier:1,f:"Qin Shi Huang also had an army of 8,000 clay soldiers buried with him."},
 {y:80,t:"The Colosseum opens in Rome",w:["Italy"],cont:"Europe",tier:1,f:"It could be emptied of 50,000 people in about fifteen minutes."},
 {y:1492,t:"Columbus crosses the Atlantic",w:["Spain"],cont:"Europe",tier:1,f:"He sailed from Spain and died still insisting he had reached Asia."},
 {y:1804,t:"The first steam locomotive runs on rails",w:["United Kingdom"],cont:"Europe",tier:1,f:"Richard Trevithick's engine hauled iron in Wales, and shrank the world."},
-{y:1903,t:"The first powered aeroplane flight",w:["United States of America"],cont:"North America",tier:1,f:"The first flight lasted 12 seconds — shorter than the wingspan of a modern jet."},
+{y:1903,t:"The first powered aeroplane flight",w:["United States of America"],cont:"North America",tier:1,f:"The first flight lasted 12 seconds - shorter than the wingspan of a modern jet."},
 {y:1969,t:"Humans walk on the Moon",w:["United States of America"],cont:"North America",tier:1,f:"The footprints are still there; there is no wind to blow them away."},
 
-/* tier 2 — the spine of world history */
-{y:-3200,t:"Writing is invented in Mesopotamia",w:["Iraq"],cont:"Asia",tier:2,f:"The first writing was not poetry — it was receipts for barley and beer."},
+/* tier 2 - the spine of world history */
+{y:-3200,t:"Writing is invented in Mesopotamia",w:["Iraq"],cont:"Asia",tier:2,f:"The first writing was not poetry - it was receipts for barley and beer."},
 {y:-1754,t:"Hammurabi's law code is carved in stone",w:["Iraq"],cont:"Asia",tier:2,f:"282 laws set out in public so that, in theory, nobody could plead ignorance."},
 {y:-776,t:"The first Olympic Games",w:["Greece"],cont:"Europe",tier:2,f:"Wars were paused so athletes could travel safely to Olympia."},
 {y:-563,t:"The Buddha is born",w:["Nepal"],cont:"Asia",tier:2,f:"Born at Lumbini, in what is now Nepal, to a life he later walked away from."},
@@ -449,13 +449,13 @@ const EVENTS = [
 {y:1215,t:"Magna Carta is sealed",w:["United Kingdom"],cont:"Europe",tier:2,f:"A deal between a king and angry barons that slowly became an idea about limiting power."},
 {y:1324,t:"Mansa Musa's pilgrimage to Mecca",w:["Mali"],cont:"Africa",tier:2,f:"He gave away so much gold in Cairo that he accidentally crashed its economy for a decade."},
 {y:1347,t:"The Black Death reaches Europe",w:["Italy"],cont:"Europe",tier:2,f:"It killed perhaps a third of Europe, and permanently changed the value of ordinary labour."},
-{y:1405,t:"Zheng He's treasure fleets set sail",w:["China"],cont:"Asia",tier:2,f:"His ships dwarfed Columbus's — and reached East Africa 80 years earlier."},
+{y:1405,t:"Zheng He's treasure fleets set sail",w:["China"],cont:"Asia",tier:2,f:"His ships dwarfed Columbus's - and reached East Africa 80 years earlier."},
 {y:1440,t:"Gutenberg's printing press",w:["Germany"],cont:"Europe",tier:2,f:"Suddenly a book could be copied faster than it could be argued with."},
 {y:1453,t:"Constantinople falls to the Ottomans",w:["Turkey"],cont:"Asia",tier:2,f:"The last piece of the Roman Empire ended after 1,480 years."},
-{y:1492,t:"Granada falls and Spain is unified",w:["Spain"],cont:"Europe",tier:2,f:"The end of nearly 800 years of Muslim rule in Iberia — in the same year Columbus sailed."},
+{y:1492,t:"Granada falls and Spain is unified",w:["Spain"],cont:"Europe",tier:2,f:"The end of nearly 800 years of Muslim rule in Iberia - in the same year Columbus sailed."},
 {y:1521,t:"The Aztec capital Tenochtitlan falls",w:["Mexico"],cont:"North America",tier:2,f:"A city larger than any in Spain, built on a lake, taken with the help of its own rivals."},
 {y:1532,t:"The Inca Empire is conquered",w:["Peru"],cont:"South America",tier:2,f:"A road network 40,000 km long collapsed within a few years."},
-{y:1543,t:"Copernicus puts the Sun at the centre",w:["Poland"],cont:"Europe",tier:2,f:"Published as he lay dying — a safe moment to move the Earth."},
+{y:1543,t:"Copernicus puts the Sun at the centre",w:["Poland"],cont:"Europe",tier:2,f:"Published as he lay dying - a safe moment to move the Earth."},
 {y:1632,t:"The Taj Mahal is begun",w:["India"],cont:"Asia",tier:2,f:"Shah Jahan built it as a tomb for Mumtaz Mahal; it took 22 years."},
 {y:1776,t:"The US Declaration of Independence",w:["United States of America"],cont:"North America",tier:2,f:"Thirteen colonies argued their way out of an empire on a single sheet of paper."},
 {y:1789,t:"The French Revolution begins",w:["France"],cont:"Europe",tier:2,f:"The storming of the Bastille freed just seven prisoners, but ended a thousand-year order."},
@@ -463,19 +463,19 @@ const EVENTS = [
 {y:1859,t:"Darwin publishes On the Origin of Species",w:["United Kingdom"],cont:"Europe",tier:2,f:"He sat on the idea for twenty years, knowing exactly how loud the argument would be."},
 {y:1868,t:"Japan's Meiji Restoration",w:["Japan"],cont:"Asia",tier:2,f:"In one generation Japan went from swords to steamships and railways."},
 {y:1869,t:"The Suez Canal opens",w:["Egypt"],cont:"Africa",tier:2,f:"It cut the London–Mumbai sea route by around 7,000 km."},
-{y:1885,t:"Europe carves up Africa at Berlin",w:["Germany"],cont:"Europe",tier:2,f:"Borders were drawn with rulers by men who had never been there — many are still there."},
+{y:1885,t:"Europe carves up Africa at Berlin",w:["Germany"],cont:"Europe",tier:2,f:"Borders were drawn with rulers by men who had never been there - many are still there."},
 {y:1896,t:"Ethiopia defeats Italy at Adwa",w:["Ethiopia"],cont:"Africa",tier:2,f:"An African army beat a European one decisively, and Ethiopia stayed free."},
 {y:1914,t:"The First World War begins",w:["Serbia"],cont:"Europe",tier:2,f:"A wrong turn by a driver in Sarajevo put an archduke in front of an assassin."},
 {y:1917,t:"The Russian Revolution",w:["Russia"],cont:"Europe",tier:2,f:"Three centuries of Romanov rule ended in under a year."},
 {y:1939,t:"The Second World War begins",w:["Poland"],cont:"Europe",tier:2,f:"By its end it had touched every inhabited continent."},
 {y:1947,t:"India and Pakistan gain independence",w:["India","Pakistan"],cont:"Asia",tier:2,f:"The largest migration in human history followed within months."},
 {y:1948,t:"Apartheid becomes law in South Africa",w:["South Africa"],cont:"Africa",tier:2,f:"A system of racial law that took 46 years and a global movement to dismantle."},
-{y:1957,t:"Ghana becomes independent",w:["Ghana"],cont:"Africa",tier:2,f:"The first of the sub-Saharan colonies to go free — seventeen more followed in 1960 alone."},
+{y:1957,t:"Ghana becomes independent",w:["Ghana"],cont:"Africa",tier:2,f:"The first of the sub-Saharan colonies to go free - seventeen more followed in 1960 alone."},
 {y:1989,t:"The Berlin Wall falls",w:["Germany"],cont:"Europe",tier:2,f:"It opened partly because of a spokesman misreading a note at a press conference."},
 {y:1994,t:"Nelson Mandela is elected president",w:["South Africa"],cont:"Africa",tier:2,f:"He had spent 27 years in prison before voting for the first time in his own country."},
 
-/* tier 3 — for the reader who wants the harder edges */
-{y:-2600,t:"The Indus Valley cities are planned",w:["Pakistan"],cont:"Asia",tier:3,f:"Mohenjo-daro had grid streets and covered drains 4,500 years ago — and we still cannot read its script."},
+/* tier 3 - for the reader who wants the harder edges */
+{y:-2600,t:"The Indus Valley cities are planned",w:["Pakistan"],cont:"Asia",tier:3,f:"Mohenjo-daro had grid streets and covered drains 4,500 years ago - and we still cannot read its script."},
 {y:-1274,t:"The Battle of Kadesh",w:["Syria","Egypt"],cont:"Asia",tier:3,f:"It produced the earliest known peace treaty, copies of which survive in two languages."},
 {y:-539,t:"Cyrus the Great takes Babylon",w:["Iran"],cont:"Asia",tier:3,f:"The Cyrus Cylinder describing his rule is sometimes called an early charter of rights."},
 {y:-130,t:"The Silk Road opens under the Han",w:["Uzbekistan","China"],cont:"Asia",tier:3,f:"Silk reached Rome without the two empires ever quite meeting."},
@@ -484,8 +484,8 @@ const EVENTS = [
 {y:762,t:"Baghdad is founded and the House of Wisdom rises",w:["Iraq"],cont:"Asia",tier:3,f:"Greek, Persian and Indian learning was translated, argued with, and pushed further."},
 {y:1113,t:"Angkor Wat is built",w:["Cambodia"],cont:"Asia",tier:3,f:"The largest religious monument on Earth, and a Hindu temple that later became Buddhist."},
 {y:1271,t:"Marco Polo sets out for China",w:["Italy"],cont:"Europe",tier:3,f:"He was gone 24 years, and Europeans spent centuries deciding whether to believe him."},
-{y:1487,t:"Bartolomeu Dias rounds the Cape",w:["South Africa"],cont:"Africa",tier:3,f:"It proved you could sail from Europe to Asia — and rewired global trade."},
-{y:1602,t:"The Dutch East India Company is founded",w:["Netherlands"],cont:"Europe",tier:3,f:"The first company to issue tradable shares to the public — and it had its own armies."},
+{y:1487,t:"Bartolomeu Dias rounds the Cape",w:["South Africa"],cont:"Africa",tier:3,f:"It proved you could sail from Europe to Asia - and rewired global trade."},
+{y:1602,t:"The Dutch East India Company is founded",w:["Netherlands"],cont:"Europe",tier:3,f:"The first company to issue tradable shares to the public - and it had its own armies."},
 {y:1648,t:"The Peace of Westphalia",w:["Germany"],cont:"Europe",tier:3,f:"The moment the modern idea of the sovereign state took shape."},
 {y:1683,t:"The Ottoman siege of Vienna fails",w:["Austria"],cont:"Europe",tier:3,f:"The high-water mark of Ottoman expansion into central Europe."},
 {y:1791,t:"The Haitian Revolution begins",w:["Haiti"],cont:"North America",tier:3,f:"The richest colony in the Americas was freed by the people it had enslaved."},
@@ -509,7 +509,7 @@ const HOOKS = [
  "Africa is so big that the USA, China, India and most of Europe fit inside it.",
  "The oldest parliament still meeting began in Iceland in the year 930.",
  "Cleopatra lived closer in time to the Moon landing than to the building of the pyramids.",
- "Russia touches so many countries — fourteen — that it borders both Norway and North Korea.",
+ "Russia touches so many countries - fourteen - that it borders both Norway and North Korea.",
  "Oxford University was already teaching when the Aztec Empire was founded.",
  "The Pacific Ocean is wider than the Moon.",
  "There are more pyramids in Sudan than in Egypt.",
@@ -530,7 +530,7 @@ const TIERS = {
 };
 
 const MODES = [
- {id:"map",   emo:"🗺️", name:"Map Master",       desc:"Find it on the world map. Click the country — or, for Explorers, the continent."},
+ {id:"map",   emo:"🗺️", name:"Map Master",       desc:"Find it on the world map. Click the country - or, for Explorers, the continent."},
  {id:"flags", emo:"🚩", name:"Flags & Capitals", desc:"Flags, capitals and continents. Quick rounds, real facts after every answer."},
  {id:"time",  emo:"⏳", name:"Timeline",          desc:"Put history in order. Tap two cards to swap them until the story reads right."},
  {id:"where", emo:"🏛️", name:"History Hotspots", desc:"Something happened. Click the map where it happened. Geography and history, together."}
@@ -540,7 +540,7 @@ const CONTINENTS = ["Africa","Asia","Europe","North America","South America","Oc
 </script>
 <script>
 /* ================================================================
-   ATLAS & AGES — game engine
+   ATLAS - game engine
    ================================================================ */
 (function(){
 "use strict";
@@ -572,7 +572,7 @@ const speech = {
     if(!this.on || !this.ok || !text) return;
     try{
       speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(String(text).replace(/[—–]/g," "));
+      const u = new SpeechSynthesisUtterance(String(text).replace(/[-–]/g," "));
       u.rate = state.tier===1 ? .85 : .98; u.pitch = 1.05; u.lang = "en-GB";
       speechSynthesis.speak(u);
     }catch(e){}
@@ -613,7 +613,7 @@ const WorldMap = {
       this.path = d3.geoPath(this.projection);
       this.loaded = true;
       const missing = COUNTRIES.filter(c => !this.featureFor(c)).map(c => c.n);
-      if(missing.length) console.info("[Atlas & Ages] Not on the 110m map, so skipped in map games:", missing.join(", "));
+      if(missing.length) console.info("[Atlas] Not on the 110m map, so skipped in map games:", missing.join(", "));
       return true;
     })().catch(err => { this.failed = true; console.warn("Map data unavailable:", err); return false; });
     return this._promise;
@@ -746,7 +746,7 @@ function mappableFor(tier){
 }
 
 /* ================================================================
-   ROUND BUILDERS — each returns an array of question objects
+   ROUND BUILDERS - each returns an array of question objects
    ================================================================ */
 function buildFlagRound(tier){
   const T = TIERS[tier], pool = countriesFor(tier), out = [];
@@ -871,7 +871,7 @@ function buildTimeRound(tier){
 
 const CONT_FACTS = {
  "Africa":"Africa is the second largest continent, and the oldest human footprints in the world were found there.",
- "Asia":"Asia is the biggest continent of all — more than half of all people live there.",
+ "Asia":"Asia is the biggest continent of all - more than half of all people live there.",
  "Europe":"Europe is small but crowded, with about 44 countries packed together.",
  "North America":"North America stretches from icy Greenland all the way down to hot Panama.",
  "South America":"South America has the Amazon, the biggest rainforest on Earth.",
@@ -898,7 +898,7 @@ async function startGame(modeId){
     $("#playArea").innerHTML = '<div class="mapwrap"><div class="maploading">Loading the world…</div></div>';
     await WorldMap.load();
     if(WorldMap.failed){
-      toast("Map data could not load — switching to a written version.");
+      toast("Map data could not load - switching to a written version.");
     }
   }
 
@@ -908,7 +908,7 @@ async function startGame(modeId){
   else if(modeId==="map") q = WorldMap.failed ? buildMapFallback(state.tier) : buildMapRound(state.tier);
   else if(modeId==="where") q = WorldMap.failed ? buildWhereFallback(state.tier) : buildWhereRound(state.tier);
 
-  if(!q || !q.length){ toast("Not enough content for that round — try another game."); show("modes"); return; }
+  if(!q || !q.length){ toast("Not enough content for that round - try another game."); show("modes"); return; }
   state.queue = q;
   show("game");
   renderQuestion();
@@ -926,7 +926,7 @@ function buildMapFallback(tier){
 function buildWhereFallback(tier){
   const T=TIERS[tier];
   return sample(eventsFor(tier), T.qs).map(e => ({
-    mode:"flags", kind:"text", q:e.t+" — where did this happen?",
+    mode:"flags", kind:"text", q:e.t+" - where did this happen?",
     options: shuffle([e.cont].concat(sample(CONTINENTS.filter(x=>x!==e.cont),T.choices-1))).map(x=>({label:x,right:x===e.cont})),
     fact:e.f, answerText:e.cont+"  ·  "+yearLabel(e.y)
   }));
@@ -993,7 +993,7 @@ function renderMapQuestion(q, area){
     labels: isCont,
     onPick: ({name, node, lon, lat}) => {
       if(state.locked) return;
-      if(!name){ toast(isCont ? "That's the sea — try clicking on land." : "That's open water — click on a country."); return; }
+      if(!name){ toast(isCont ? "That's the sea - try clicking on land." : "That's open water - click on a country."); return; }
       let right;
       if(isCont){
         right = continentAt(lon,lat) === (q.continent || (q.country&&q.country.cont));
@@ -1010,7 +1010,7 @@ function renderMapQuestion(q, area){
         state.tries++;
         if(node) node.classList.add("pick-wrong");
         if(state.tries===1 && state.tier<3){
-          flash(q.hint || "Not quite — have another go.");
+          flash(q.hint || "Not quite - have another go.");
           setTimeout(()=>{ if(node) node.classList.remove("pick-wrong"); }, 900);
         } else {
           state.locked = true;
@@ -1090,7 +1090,7 @@ function renderTimeline(q, area){
     const perfect = hits===order.length;
     const anchor = q.correct[Math.min(1,q.correct.length-1)];
     award(frac,
-      { fact: anchor.f, answerText: q.correct.map(e=>yearLabel(e.y)+" — "+e.t).join("  →  ") },
+      { fact: anchor.f, answerText: q.correct.map(e=>yearLabel(e.y)+" - "+e.t).join("  →  ") },
       perfect,
       perfect ? null : "You placed "+hits+" of "+order.length+" correctly.");
   };
@@ -1142,7 +1142,7 @@ function finish(){
   const mode = MODES.find(m=>m.id===state.mode) || {name:"Round", emo:"🌍"};
   const msg = pct>=.95 ? "Extraordinary. You know this world."
             : pct>=.8  ? "Strong. You are getting hard to catch out."
-            : pct>=.6  ? "Good going — the map is starting to stick."
+            : pct>=.6  ? "Good going - the map is starting to stick."
             : pct>=.35 ? "A solid start. Every miss is a fact you now own."
             : "The best way to learn a map is to get it wrong first. Go again.";
 
@@ -1160,7 +1160,7 @@ function finish(){
     box.appendChild(el("h4",null,"Worth remembering"));
     const ul = el("ul");
     state.missed.slice(0,8).forEach(m => {
-      ul.appendChild(el("li",null,"<b>"+esc(m.t)+"</b>"+(m.d?" — "+esc(m.d):"")));
+      ul.appendChild(el("li",null,"<b>"+esc(m.t)+"</b>"+(m.d?" - "+esc(m.d):"")));
     });
     box.appendChild(ul); c.appendChild(box);
   }
@@ -1192,7 +1192,7 @@ function renderHome(){
     b.onclick = () => setTier(k);
     grid.appendChild(b);
   });
-  $("#factbar").innerHTML = "<b>Did you know</b> — " + pick(HOOKS);
+  $("#factbar").innerHTML = "<b>Did you know</b> - " + pick(HOOKS);
 }
 
 function setTier(k){
@@ -1225,7 +1225,7 @@ function openModes(){
    WIRING
    ================================================================ */
 $("#nextBtn").onclick = nextQuestion;
-$("#homeBtn").onclick = () => { speech.stop(); show("home"); $("#factbar").innerHTML = "<b>Did you know</b> — " + pick(HOOKS); };
+$("#homeBtn").onclick = () => { speech.stop(); show("home"); $("#factbar").innerHTML = "<b>Did you know</b> - " + pick(HOOKS); };
 $("#speakBtn").onclick = () => {
   const q = state.queue[state.i];
   if(!speech.on){ speech.on = true; $("#soundBtn").setAttribute("aria-pressed","true"); store.set("sound",true); }
